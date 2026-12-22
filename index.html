@@ -387,6 +387,98 @@ footer {
         min-height: 190px;
     }
 }
+   
+/* IMAGE LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(5, 5, 12, 0.96);
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-content {
+    text-align: center;
+    max-width: 90%;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.lightbox-content p {
+    color: white;
+    margin-top: 15px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.lightbox-nav:hover,
+.lightbox-close:hover {
+    color: #a78bfa;
+}
+
+.lightbox-nav.prev {
+    left: 25px;
+}
+
+.lightbox-nav.next {
+    right: 25px;
+}
+
+@media(max-width:600px) {
+    .lightbox {
+        padding: 15px;
+    }
+
+    .lightbox-nav {
+        width: 40px;
+        height: 40px;
+    }
+
+    .lightbox-nav.prev {
+        left: 8px;
+    }
+
+    .lightbox-nav.next {
+        right: 8px;
+    }
+}
+
 </style>
 </head>
 
@@ -651,6 +743,28 @@ footer {
     </div>
 </section>
 
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+
+    <button class="lightbox-close" id="lightboxClose">
+        &times;
+    </button>
+
+    <button class="lightbox-nav prev" id="lightboxPrev">
+        &#10094;
+    </button>
+
+    <div class="lightbox-content">
+        <img id="lightboxImage" src="" alt="">
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <button class="lightbox-nav next" id="lightboxNext">
+        &#10095;
+    </button>
+
+</div>
+f
 </main>
 
 
@@ -661,6 +775,76 @@ footer {
         © 2026 ARACREATIVE. All Rights Reserved.
     </div>
 </footer>
+
+const galleryImages = document.querySelectorAll(
+    ".gallery-item img"
+);
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+
+const closeButton = document.getElementById("lightboxClose");
+const prevButton = document.getElementById("lightboxPrev");
+const nextButton = document.getElementById("lightboxNext");
+
+let currentImage = 0;
+
+function showImage(index) {
+    currentImage =
+        (index + galleryImages.length) % galleryImages.length;
+
+    const image = galleryImages[currentImage];
+
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+
+    lightboxCaption.textContent =
+        image.closest(".gallery-item")
+        .querySelector("h3").textContent;
+
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function nextImage() {
+    showImage(currentImage + 1);
+}
+
+function prevImage() {
+    showImage(currentImage - 1);
+}
+
+galleryImages.forEach((image, index) => {
+    image.style.cursor = "zoom-in";
+
+    image.addEventListener("click", () => {
+        showImage(index);
+    });
+});
+
+closeButton.addEventListener("click", closeLightbox);
+nextButton.addEventListener("click", nextImage);
+prevButton.addEventListener("click", prevImage);
+
+lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (!lightbox.classList.contains("active")) return;
+
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowRight") nextImage();
+    if (event.key === "ArrowLeft") prevImage();
+});
 
 </body>
 </html>
