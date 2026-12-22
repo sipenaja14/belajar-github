@@ -413,6 +413,113 @@ section {padding:75px 0}
 
 .contact-links a.email {background:var(--purple)}
 
+/* BOOKING / ORDER */
+
+.booking {background:#0e0e18}
+
+.booking-intro {
+  max-width:720px;
+  color:var(--muted);
+  margin-top:-18px;
+  margin-bottom:28px;
+}
+
+.booking-form {
+  max-width:850px;
+  background:linear-gradient(135deg,#211e34,#171725);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:16px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.form-field {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.form-field.full {grid-column:1/-1}
+
+.form-field label {
+  font-size:13px;
+  color:#e7e2f4;
+  font-weight:bold;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width:100%;
+  padding:13px 14px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#10101b;
+  color:var(--text);
+  font:inherit;
+  outline:none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color:var(--light);
+  box-shadow:0 0 0 3px #9560f522;
+}
+
+.form-field textarea {
+  min-height:120px;
+  resize:vertical;
+}
+
+.form-field select option {
+  background:#191927;
+  color:white;
+}
+
+.price-estimate {
+  margin-top:22px;
+  padding:20px;
+  border:1px solid #9560f566;
+  border-radius:12px;
+  background:#9560f511;
+}
+
+.price-estimate small {
+  display:block;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+
+.price-estimate strong {
+  font-size:28px;
+  color:var(--light);
+}
+
+.price-note {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.booking-submit {
+  margin-top:22px;
+  width:100%;
+  font:inherit;
+  cursor:pointer;
+}
+
+.form-hint {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
 /* FOOTER */
 
 footer {
@@ -433,25 +540,37 @@ footer {
   .nav-links {gap:12px;font-size:11px}
   .logo {font-size:18px}
   .hero {min-height:420px}
+
   .services,
   .gallery,
-  .detail-grid {grid-template-columns:1fr}
+  .detail-grid {
+    grid-template-columns:1fr;
+  }
+
   .gallery-item img {height:220px}
   .modal-content {padding:25px 18px}
   .section-title {font-size:28px}
+
+  .form-grid {grid-template-columns:1fr}
+  .form-field.full {grid-column:auto}
+  .booking-form {padding:22px 17px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
   <div class="container navbar">
     <a href="#home" class="logo">ARA<span>CREATIVE.</span></a>
+
     <nav class="nav-links">
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#booking">Pesan</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -462,14 +581,17 @@ footer {
 <section class="hero" id="home">
   <div class="container hero-content">
     <div class="eyebrow">DIGITAL CREATIVE STUDIO</div>
+
     <h1>
       Turning Ideas Into
       <span class="gradient">Visual Experiences.</span>
     </h1>
+
     <p>
       Selamat datang di ARACREATIVE. Ruang kreatif untuk desain visual,
       animasi digital, dan karya kreatif lainnya.
     </p>
+
     <a href="#projects" class="primary-btn">Jelajahi Karya →</a>
   </div>
 </section>
@@ -534,6 +656,7 @@ footer {
   <div class="container">
     <div class="section-label">ABOUT OUR STUDIO</div>
     <h2 class="section-title">About ARACREATIVE</h2>
+
     <div class="about-content">
       <p>
         ARACREATIVE adalah studio kreatif digital yang berfokus pada
@@ -542,6 +665,114 @@ footer {
         visual yang menarik, unik, dan berkesan.
       </p>
     </div>
+  </div>
+</section>
+
+<!-- BOOKING / PEMESANAN PROYEK -->
+
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="section-label">START A PROJECT</div>
+    <h2 class="section-title">Pesan Layanan Kreatif</h2>
+
+    <p class="booking-intro">
+      Ceritakan kebutuhan proyek kamu. Pilih layanan dan paket untuk melihat
+      estimasi awal, lalu kirim brief melalui WhatsApp.
+    </p>
+
+    <form class="booking-form" id="bookingForm">
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label for="clientName">Nama kamu *</label>
+          <input
+            id="clientName"
+            name="clientName"
+            type="text"
+            placeholder="Masukkan nama"
+            required
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="clientEmail">Email (opsional)</label>
+          <input
+            id="clientEmail"
+            name="clientEmail"
+            type="email"
+            placeholder="nama@email.com"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="serviceType">Jenis layanan *</label>
+          <select id="serviceType" name="serviceType" required>
+            <option value="design">Graphic Design</option>
+            <option value="motion">Motion & Animation</option>
+            <option value="media">Digital Content</option>
+            <option value="products">Digital Products</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="servicePackage">Paket layanan *</label>
+          <select id="servicePackage" name="servicePackage" required>
+            <option value="basic">Basic</option>
+            <option value="standard">Standard</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="deadline">Target selesai</label>
+          <select id="deadline" name="deadline">
+            <option value="Fleksibel">Fleksibel / diskusi</option>
+            <option value="3-5 hari">3–5 hari</option>
+            <option value="1-2 minggu">1–2 minggu</option>
+            <option value="Lebih dari 2 minggu">Lebih dari 2 minggu</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="quantity">Jumlah / durasi pekerjaan</label>
+          <input
+            id="quantity"
+            name="quantity"
+            type="text"
+            placeholder="Contoh: 2 desain atau video 30 detik"
+          >
+        </div>
+
+        <div class="form-field full">
+          <label for="projectBrief">Ceritakan detail proyek *</label>
+          <textarea
+            id="projectBrief"
+            name="projectBrief"
+            placeholder="Tuliskan konsep, ukuran, referensi, tujuan, atau kebutuhan khusus..."
+            required
+          ></textarea>
+        </div>
+
+      </div>
+
+      <div class="price-estimate" aria-live="polite">
+        <small>Estimasi awal biaya</small>
+        <strong id="estimatedPrice">Rp150.000</strong>
+
+        <div class="price-note">
+          Harga ini merupakan simulasi awal dan dapat berubah setelah brief ditinjau.
+        </div>
+      </div>
+
+      <button type="submit" class="primary-btn booking-submit">
+        Kirim Brief via WhatsApp →
+      </button>
+
+      <p class="form-hint">
+        Dengan menekan tombol, WhatsApp akan terbuka dengan ringkasan pesanan.
+        Pesan belum terkirim sampai kamu menekan tombol Kirim di WhatsApp.
+      </p>
+    </form>
   </div>
 </section>
 
@@ -554,6 +785,7 @@ footer {
 
     <div class="contact-box">
       <h3>Have a creative idea?</h3>
+
       <p>
         Ceritakan kebutuhan proyek kamu. Mari kita wujudkan
         ide kreatif menjadi karya visual.
@@ -563,6 +795,7 @@ footer {
         <a id="waLink" href="#" target="_blank" rel="noopener">
           WhatsApp →
         </a>
+
         <a id="emailLink" class="email" href="#">
           Email →
         </a>
@@ -570,6 +803,8 @@ footer {
     </div>
   </div>
 </section>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="container">
@@ -580,15 +815,29 @@ footer {
 <!-- DETAIL MODAL -->
 
 <div class="modal" id="projectModal" aria-hidden="true">
-  <div class="modal-content" role="dialog"
-       aria-modal="true" aria-labelledby="detailTitle">
+  <div
+    class="modal-content"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detailTitle"
+  >
 
-    <button class="close-modal" id="closeModal"
-            aria-label="Tutup">&times;</button>
+    <button
+      class="close-modal"
+      id="closeModal"
+      aria-label="Tutup"
+    >&times;</button>
 
     <div class="detail-category" id="detailCategory"></div>
     <h2 id="detailTitle"></h2>
-    <img id="detailImage" class="detail-image" src="" alt="">
+
+    <img
+      id="detailImage"
+      class="detail-image"
+      src=""
+      alt=""
+    >
+
     <p class="detail-description" id="detailDescription"></p>
 
     <div class="detail-grid">
@@ -596,14 +845,17 @@ footer {
         <div class="detail-label">PROJECT CATEGORY</div>
         <div class="detail-value" id="detailProjectCategory"></div>
       </div>
+
       <div>
         <div class="detail-label">TOOLS & SOFTWARE</div>
         <div class="detail-value" id="detailTools"></div>
       </div>
+
       <div>
         <div class="detail-label">PROJECT TYPE</div>
         <div class="detail-value" id="detailType"></div>
       </div>
+
       <div>
         <div class="detail-label">STUDIO</div>
         <div class="detail-value">ARACREATIVE</div>
@@ -614,7 +866,8 @@ footer {
       <button class="secondary-btn" id="backButton">
         ← Kembali ke Portfolio
       </button>
-      <a href="#contact" class="primary-btn" id="discussButton">
+
+      <a href="#booking" class="primary-btn" id="discussButton">
         Diskusikan Proyek →
       </a>
     </div>
@@ -623,63 +876,73 @@ footer {
 
 <script>
 
-// ===================================
-// 1. DATA PROYEK PORTFOLIO
-// ===================================
+/* ===================================
+   1. DATA PROYEK PORTFOLIO
+=================================== */
 
 const projects = [
   {
     id:1,
-    title:"Creative Design 01",
+    title:"Solar Energy Project",
     image:"1.png",
     category:"design",
-    description:"Karya kreatif ARACREATIVE yang menampilkan eksplorasi visual, komposisi, warna, dan konsep desain untuk menghasilkan tampilan menarik dan komunikatif.",
-    type:"Graphic Design",
-    tools:"Adobe Photoshop, Illustrator"
+    description:"Visual pembangkit listrik tenaga surya yang menampilkan teknologi energi terbarukan dan pemanfaatan panel surya.",
+    type:"Creative Visual",
+    tools:"Digital Image Editing"
   },
   {
     id:2,
-    title:"Creative Design 02",
+    title:"Business Meeting",
     image:"10.png",
     category:"design",
-    description:"Eksplorasi konsep visual dan kreativitas melalui perpaduan komposisi, warna, dan elemen desain yang harmonis.",
-    type:"Visual Design",
-    tools:"Adobe Photoshop, Illustrator"
+    description:"Visual pertemuan dan diskusi bisnis profesional dalam lingkungan kerja modern.",
+    type:"Corporate Visual",
+    tools:"Digital Image Editing"
   },
   {
     id:3,
-    title:"Creative Design 03",
+    title:"Corporate Team",
     image:"13.png",
     category:"media",
-    description:"Pengembangan konsep visual digital dengan pendekatan modern dan profesional untuk kebutuhan komunikasi kreatif.",
+    description:"Visual tim profesional yang sedang berdiskusi di ruang kantor modern.",
     type:"Digital Content",
-    tools:"Adobe Photoshop, Canva"
+    tools:"Digital Image Editing"
   },
   {
     id:4,
-    title:"Creative Design 04",
+    title:"Hijab Portrait",
     image:"17.png",
-    category:"motion",
-    description:"Eksplorasi visual kreatif untuk pengembangan animasi, storytelling, dan pengalaman visual digital.",
-    type:"Motion & Animation",
-    tools:"After Effects, Photoshop"
+    category:"media",
+    description:"Potret perempuan berhijab dengan nuansa interior yang lembut dan elegan.",
+    type:"Portrait Visual",
+    tools:"Digital Image Editing"
   },
   {
     id:5,
-    title:"Creative Design 05",
-    image:"7%20(1).png",
+    title:"Electric Vehicle",
+    image:"7 (1).png",
     category:"products",
-    description:"Konsep karya digital yang dikembangkan sebagai aset kreatif dan produk digital dengan pendekatan visual modern.",
-    type:"Digital Products",
-    tools:"Adobe Photoshop, Illustrator"
+    description:"Visual kendaraan listrik yang sedang mengisi daya di stasiun pengisian modern.",
+    type:"Technology Visual",
+    tools:"Digital Image Editing"
   }
 ];
 
-// ===================================
-// 2. RENDER PORTFOLIO
-// ===================================
+/* ===================================
+   2. RENDER PORTFOLIO
+=================================== */
 
 const gallery = document.getElementById("gallery");
+
+/*
+  Nama file di-encode agar spasi pada "7 (1).png"
+  dapat dibaca dengan benar oleh browser.
+  Parameter versi membantu menghindari cache lama.
+*/
+
+function projectImageUrl(filename) {
+  return "./" + encodeURIComponent(filename) + "?v=20261222";
+}
 
 function renderProjects(filter="all") {
   gallery.innerHTML="";
@@ -697,14 +960,20 @@ function renderProjects(filter="all") {
     card.setAttribute("aria-label","Lihat "+project.title);
 
     card.innerHTML=`
-      <img src="${project.image}"
-           alt="${project.title}"
-           loading="lazy">
+      <img
+        src="${projectImageUrl(project.image)}"
+        alt="${project.title}"
+        loading="lazy"
+        onerror="this.alt='Gambar tidak dapat dimuat: ${project.title}'"
+      >
+
       <div class="gallery-info">
         <div class="gallery-category">
           ${project.category.toUpperCase()}
         </div>
+
         <h3>${project.title}</h3>
+
         <span class="view-project">Lihat Detail →</span>
       </div>
     `;
@@ -726,9 +995,9 @@ function renderProjects(filter="all") {
   }
 }
 
-// ===================================
-// 3. FILTER KATEGORI
-// ===================================
+/* ===================================
+   3. FILTER KATEGORI
+=================================== */
 
 document.querySelectorAll(".filter-btn").forEach(button=>{
   button.addEventListener("click",()=>{
@@ -741,9 +1010,9 @@ document.querySelectorAll(".filter-btn").forEach(button=>{
   });
 });
 
-// ===================================
-// 4. DETAIL PROYEK DINAMIS
-// ===================================
+/* ===================================
+   4. DETAIL PROYEK DINAMIS
+=================================== */
 
 const modal=document.getElementById("projectModal");
 
@@ -758,7 +1027,7 @@ function openProject(id) {
     project.title;
 
   document.getElementById("detailImage").src=
-    project.image;
+    projectImageUrl(project.image);
 
   document.getElementById("detailImage").alt=
     project.title;
@@ -782,9 +1051,9 @@ function openProject(id) {
   document.getElementById("closeModal").focus();
 }
 
-// ===================================
-// 5. TUTUP DETAIL PROYEK
-// ===================================
+/* ===================================
+   5. TUTUP DETAIL PROYEK
+=================================== */
 
 function closeProject() {
   modal.classList.remove("show");
@@ -811,9 +1080,9 @@ document.addEventListener("keydown",event=>{
 document.getElementById("discussButton")
   .addEventListener("click",closeProject);
 
-// ===================================
-// 6. WHATSAPP DAN GMAIL
-// ===================================
+/* ===================================
+   6. WHATSAPP DAN GMAIL
+=================================== */
 
 const whatsappNumber="6281253664234";
 const contactEmail="ajengrisa2013@gmail.com";
@@ -849,10 +1118,162 @@ emailButton.href=gmailURL;
 emailButton.target="_blank";
 emailButton.rel="noopener noreferrer";
 
-// ===================================
-// 7. JALANKAN PORTFOLIO
-// ===================================
+/* ===================================
+   7. SISTEM PEMESANAN DAN ESTIMASI
+=================================== */
 
+const serviceNames = {
+  design: "Graphic Design",
+  motion: "Motion & Animation",
+  media: "Digital Content",
+  products: "Digital Products"
+};
+
+const packageNames = {
+  basic: "Basic",
+  standard: "Standard",
+  premium: "Premium"
+};
+
+/*
+  HARGA SIMULASI.
+  Silakan ubah sesuai harga resmi ARACREATIVE.
+*/
+
+const samplePrices = {
+  design: {
+    basic:150000,
+    standard:300000,
+    premium:500000
+  },
+
+  motion: {
+    basic:500000,
+    standard:900000,
+    premium:1500000
+  },
+
+  media: {
+    basic:100000,
+    standard:250000,
+    premium:400000
+  },
+
+  products: {
+    basic:75000,
+    standard:150000,
+    premium:300000
+  }
+};
+
+const serviceTypeInput =
+  document.getElementById("serviceType");
+
+const servicePackageInput =
+  document.getElementById("servicePackage");
+
+const estimatedPrice =
+  document.getElementById("estimatedPrice");
+
+function formatRupiah(amount) {
+  return new Intl.NumberFormat("id-ID", {
+    style:"currency",
+    currency:"IDR",
+    maximumFractionDigits:0
+  }).format(amount);
+}
+
+function updateEstimate() {
+  const service=serviceTypeInput.value;
+  const packageType=servicePackageInput.value;
+
+  const price=samplePrices[service][packageType];
+
+  estimatedPrice.textContent=formatRupiah(price);
+}
+
+serviceTypeInput.addEventListener("change",updateEstimate);
+
+servicePackageInput.addEventListener("change",updateEstimate);
+
+/* ===================================
+   8. KIRIM PESANAN KE WHATSAPP
+=================================== */
+
+document.getElementById("bookingForm")
+.addEventListener("submit",function(event) {
+
+  event.preventDefault();
+
+  const clientName =
+    document.getElementById("clientName").value.trim();
+
+  const clientEmail =
+    document.getElementById("clientEmail").value.trim();
+
+  const service = serviceTypeInput.value;
+
+  const packageType = servicePackageInput.value;
+
+  const deadline =
+    document.getElementById("deadline").value;
+
+  const quantity =
+    document.getElementById("quantity").value.trim()
+    || "Belum ditentukan";
+
+  const brief =
+    document.getElementById("projectBrief").value.trim();
+
+  const price =
+    samplePrices[service][packageType];
+
+  if(!clientName || !brief) {
+    alert("Mohon isi nama dan detail proyek terlebih dahulu.");
+    return;
+  }
+
+  const orderMessage =
+    "Halo ARACREATIVE, saya ingin mengajukan pemesanan proyek.\n\n" +
+
+    "DETAIL PEMESANAN\n" +
+
+    "Nama: " + clientName + "\n" +
+
+    "Email: " + (clientEmail || "Tidak dicantumkan") + "\n" +
+
+    "Layanan: " + serviceNames[service] + "\n" +
+
+    "Paket: " + packageNames[packageType] + "\n" +
+
+    "Estimasi awal: " + formatRupiah(price) + "\n" +
+
+    "Target selesai: " + deadline + "\n" +
+
+    "Jumlah/durasi: " + quantity + "\n\n" +
+
+    "BRIEF PROYEK\n" +
+
+    brief + "\n\n" +
+
+    "Mohon informasi mengenai proses dan penawaran final. Terima kasih.";
+
+  const whatsappURL =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(orderMessage);
+
+  window.open(
+    whatsappURL,
+    "_blank",
+    "noopener,noreferrer"
+  );
+});
+
+/* ===================================
+   9. JALANKAN WEBSITE
+=================================== */
+
+updateEstimate();
 renderProjects();
 
 </script>
