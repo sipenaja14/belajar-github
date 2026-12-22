@@ -6,14 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>ARACREATIVE | Digital Creative Studio</title>
-
-<meta name="description" content="ARACREATIVE - Digital Creative Studio for graphic design, motion animation, digital content and creative products.">
+<meta name="description" content="ARACREATIVE Digital Creative Studio - Graphic Design, Motion, Digital Content and Digital Products.">
 
 <style>
 
-/* =========================
-   1. GLOBAL SETTINGS
-========================= */
+/* GLOBAL */
 
 * {
     margin: 0;
@@ -25,7 +22,6 @@
 :root {
     --bg: #0b0c14;
     --surface: #171827;
-    --surface2: #24213a;
     --purple: #a78bfa;
     --purple2: #8055e9;
     --white: #ffffff;
@@ -34,7 +30,7 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
     background: var(--bg);
     color: var(--white);
     line-height: 1.6;
@@ -56,9 +52,7 @@ button {
     margin: auto;
 }
 
-/* =========================
-   2. NAVIGATION
-========================= */
+/* NAVIGATION */
 
 header {
     position: sticky;
@@ -92,8 +86,8 @@ header {
 }
 
 .nav-links a {
-    font-size: 14px;
     color: var(--muted);
+    font-size: 14px;
     transition: .3s;
 }
 
@@ -101,9 +95,7 @@ header {
     color: var(--purple);
 }
 
-/* =========================
-   3. HERO
-========================= */
+/* HERO */
 
 .hero {
     min-height: 570px;
@@ -168,9 +160,7 @@ header {
     box-shadow: 0 10px 30px rgba(139,92,246,.3);
 }
 
-/* =========================
-   4. GENERAL SECTION
-========================= */
+/* GENERAL SECTION */
 
 section {
     padding: 90px 0;
@@ -188,9 +178,7 @@ section {
     margin: 12px 0 35px;
 }
 
-/* =========================
-   5. ABOUT
-========================= */
+/* ABOUT */
 
 .about-text {
     color: var(--muted);
@@ -198,9 +186,7 @@ section {
     font-size: 17px;
 }
 
-/* =========================
-   6. SERVICES
-========================= */
+/* SERVICES */
 
 .services-grid {
     display: grid;
@@ -211,13 +197,11 @@ section {
 .service-card {
     padding: 32px;
     min-height: 220px;
-
     background: linear-gradient(
         135deg,
         #191a2b,
         #25213b
     );
-
     border: 1px solid var(--border);
     border-radius: 15px;
     transition: .3s;
@@ -243,9 +227,7 @@ section {
     font-size: 14px;
 }
 
-/* =========================
-   7. PORTFOLIO
-========================= */
+/* PORTFOLIO */
 
 .portfolio-section {
     background: #10111c;
@@ -255,8 +237,46 @@ section {
     color: var(--muted);
     max-width: 650px;
     margin-top: -20px;
+    margin-bottom: 30px;
+}
+
+/* FILTER BUTTONS */
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 35px;
 }
+
+.filter-btn {
+    padding: 10px 22px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.filter-btn:hover {
+    border-color: var(--purple);
+    color: white;
+}
+
+.filter-btn.active {
+    background: linear-gradient(
+        135deg,
+        var(--purple2),
+        #a16af5
+    );
+    color: white;
+    border-color: transparent;
+}
+
+/* GALLERY */
 
 .gallery {
     display: grid;
@@ -270,6 +290,11 @@ section {
     border: 1px solid var(--border);
     border-radius: 14px;
     transition: .3s;
+    animation: cardAppear .4s ease;
+}
+
+.gallery-item[hidden] {
+    display: none;
 }
 
 .gallery-item:hover {
@@ -306,9 +331,18 @@ section {
     margin-top: 5px;
 }
 
-/* =========================
-   8. IMAGE LIGHTBOX
-========================= */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LIGHTBOX */
 
 .lightbox {
     position: fixed;
@@ -320,14 +354,12 @@ section {
     justify-content: center;
 
     padding: 35px;
-
     background: rgba(5,5,12,.97);
     backdrop-filter: blur(12px);
 }
 
 .lightbox.active {
     display: flex;
-    animation: fadeIn .25s ease;
 }
 
 .lightbox-content {
@@ -343,26 +375,19 @@ section {
     margin: auto;
     object-fit: contain;
     border-radius: 12px;
-    box-shadow: 0 15px 60px rgba(0,0,0,.5);
 }
 
 .lightbox-content p {
     margin-top: 15px;
     color: white;
-    font-size: 16px;
 }
 
 .lightbox-close {
     position: absolute;
     top: 18px;
     right: 28px;
-
-    width: 45px;
-    height: 45px;
-
     background: none;
     border: none;
-
     color: white;
     font-size: 38px;
     cursor: pointer;
@@ -376,16 +401,12 @@ section {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-
     width: 50px;
     height: 50px;
-
     border: 1px solid rgba(255,255,255,.2);
     border-radius: 50%;
-
     background: rgba(255,255,255,.12);
     color: white;
-
     font-size: 20px;
     cursor: pointer;
     transition: .3s;
@@ -403,22 +424,10 @@ section {
     right: 25px;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-/* =========================
-   9. CONTACT
-========================= */
+/* CONTACT */
 
 .contact-section {
     text-align: center;
-
     background:
     radial-gradient(
         ellipse at center,
@@ -431,9 +440,7 @@ section {
     color: var(--muted);
 }
 
-/* =========================
-   10. FOOTER
-========================= */
+/* FOOTER */
 
 footer {
     padding: 30px 0;
@@ -443,9 +450,7 @@ footer {
     font-size: 13px;
 }
 
-/* =========================
-   11. SCROLL ANIMATION
-========================= */
+/* SCROLL ANIMATION */
 
 .reveal {
     opacity: 0;
@@ -458,16 +463,9 @@ footer {
     transform: translateY(0);
 }
 
-/* =========================
-   12. RESPONSIVE
-========================= */
+/* RESPONSIVE */
 
 @media(max-width: 850px) {
-
-    .container {
-        width: 90%;
-    }
-
     .gallery {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -478,6 +476,10 @@ footer {
 }
 
 @media(max-width: 600px) {
+
+    .container {
+        width: 90%;
+    }
 
     .navbar {
         min-height: 65px;
@@ -521,6 +523,14 @@ footer {
         min-height: 190px;
     }
 
+    .filter-buttons {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 15px;
+    }
+
     .lightbox {
         padding: 15px;
     }
@@ -549,9 +559,7 @@ footer {
 
 <body>
 
-<!-- =========================
-     NAVIGATION
-========================= -->
+<!-- NAVIGATION -->
 
 <header>
     <div class="container navbar">
@@ -570,12 +578,9 @@ footer {
     </div>
 </header>
 
-
 <main>
 
-<!-- =========================
-     HERO
-========================= -->
+<!-- HERO -->
 
 <section class="hero" id="home">
     <div class="container hero-content">
@@ -603,17 +608,12 @@ footer {
     </div>
 </section>
 
-
-<!-- =========================
-     ABOUT
-========================= -->
+<!-- ABOUT -->
 
 <section id="about">
     <div class="container reveal">
 
-        <div class="section-label">
-            WHO WE ARE
-        </div>
+        <div class="section-label">WHO WE ARE</div>
 
         <h2 class="section-title">
             Tentang ARACREATIVE
@@ -630,17 +630,12 @@ footer {
     </div>
 </section>
 
-
-<!-- =========================
-     SERVICES
-========================= -->
+<!-- SERVICES -->
 
 <section id="services">
     <div class="container reveal">
 
-        <div class="section-label">
-            WHAT WE DO
-        </div>
+        <div class="section-label">WHAT WE DO</div>
 
         <h2 class="section-title">
             Creative Services
@@ -649,65 +644,34 @@ footer {
         <div class="services-grid">
 
             <div class="service-card">
-                <div class="service-number">
-                    01 / DESIGN
-                </div>
-
+                <div class="service-number">01 / DESIGN</div>
                 <h3>Graphic Design</h3>
-
-                <p>
-                    Poster, banner, logo,
-                    dan desain promosi.
-                </p>
+                <p>Poster, banner, logo, dan desain promosi.</p>
             </div>
 
             <div class="service-card">
-                <div class="service-number">
-                    02 / MOTION
-                </div>
-
+                <div class="service-number">02 / MOTION</div>
                 <h3>Motion & Animation</h3>
-
-                <p>
-                    Animasi digital, wallpaper
-                    bergerak, dan visual storytelling.
-                </p>
+                <p>Animasi digital, wallpaper bergerak, dan visual storytelling.</p>
             </div>
 
             <div class="service-card">
-                <div class="service-number">
-                    03 / MEDIA
-                </div>
-
+                <div class="service-number">03 / MEDIA</div>
                 <h3>Digital Content</h3>
-
-                <p>
-                    Thumbnail YouTube, konten
-                    media sosial, dan materi visual.
-                </p>
+                <p>Thumbnail YouTube, konten media sosial, dan materi visual.</p>
             </div>
 
             <div class="service-card">
-                <div class="service-number">
-                    04 / PRODUCT
-                </div>
-
+                <div class="service-number">04 / PRODUCT</div>
                 <h3>Digital Products</h3>
-
-                <p>
-                    Template, aset kreatif,
-                    dan produk digital.
-                </p>
+                <p>Template, aset kreatif, dan produk digital.</p>
             </div>
 
         </div>
     </div>
 </section>
 
-
-<!-- =========================
-     PORTFOLIO
-========================= -->
+<!-- PORTFOLIO -->
 
 <section class="portfolio-section" id="projects">
     <div class="container reveal">
@@ -721,83 +685,126 @@ footer {
         </h2>
 
         <p class="portfolio-description">
-            Beberapa karya pilihan dari perjalanan
-            kreativitas ARACREATIVE.
-            Klik gambar untuk melihat lebih besar.
+            Jelajahi berbagai karya kreatif
+            berdasarkan kategori pilihan.
         </p>
+
+        <!-- FILTER BUTTONS -->
+
+        <div class="filter-buttons" role="group" aria-label="Filter portfolio">
+
+            <button class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true">
+                All
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="design"
+                    aria-pressed="false">
+                Design
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="motion"
+                    aria-pressed="false">
+                Motion
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="media"
+                    aria-pressed="false">
+                Media
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="products"
+                    aria-pressed="false">
+                Products
+            </button>
+
+        </div>
+
+        <!-- GALLERY -->
 
         <div class="gallery">
 
-            <div class="gallery-item">
+            <div class="gallery-item" data-category="design">
+
                 <img src="1.png"
                      alt="Karya desain pertama"
                      loading="lazy">
 
                 <div class="gallery-info">
-                    <span>CREATIVE DESIGN</span>
+                    <span>DESIGN</span>
                     <h3>Creative Design 01</h3>
                 </div>
+
             </div>
 
-            <div class="gallery-item">
+            <div class="gallery-item" data-category="design">
+
                 <img src="10.png"
                      alt="Karya desain kedua"
                      loading="lazy">
 
                 <div class="gallery-info">
-                    <span>VISUAL ART</span>
+                    <span>DESIGN</span>
                     <h3>Creative Design 02</h3>
                 </div>
+
             </div>
 
-            <div class="gallery-item">
+            <div class="gallery-item" data-category="media">
+
                 <img src="13.png"
                      alt="Karya desain ketiga"
                      loading="lazy">
 
                 <div class="gallery-info">
-                    <span>DIGITAL ART</span>
+                    <span>MEDIA</span>
                     <h3>Creative Design 03</h3>
                 </div>
+
             </div>
 
-            <div class="gallery-item">
+            <div class="gallery-item" data-category="products">
+
                 <img src="17.png"
                      alt="Karya desain keempat"
                      loading="lazy">
 
                 <div class="gallery-info">
-                    <span>GRAPHIC DESIGN</span>
+                    <span>PRODUCTS</span>
                     <h3>Creative Design 04</h3>
                 </div>
+
             </div>
 
-            <div class="gallery-item">
+            <div class="gallery-item" data-category="motion">
+
                 <img src="7%20(1).png"
                      alt="Karya desain kelima"
                      loading="lazy">
 
                 <div class="gallery-info">
-                    <span>CREATIVE PROJECT</span>
+                    <span>MOTION</span>
                     <h3>Creative Design 05</h3>
                 </div>
+
             </div>
 
         </div>
+
     </div>
 </section>
 
-
-<!-- =========================
-     CONTACT
-========================= -->
+<!-- CONTACT -->
 
 <section class="contact-section">
     <div class="container reveal">
 
-        <div class="section-label">
-            LET'S CONNECT
-        </div>
+        <div class="section-label">LET'S CONNECT</div>
 
         <h2 class="section-title">
             Punya Ide Kreatif?
@@ -814,10 +821,7 @@ footer {
     </div>
 </section>
 
-
-<!-- =========================
-     IMAGE LIGHTBOX
-========================= -->
+<!-- LIGHTBOX -->
 
 <div class="lightbox" id="lightbox"
      role="dialog"
@@ -851,10 +855,7 @@ footer {
 
 </main>
 
-
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- FOOTER -->
 
 <footer>
     <div class="container">
@@ -862,37 +863,116 @@ footer {
     </div>
 </footer>
 
-
-<!-- =========================
-     JAVASCRIPT
-========================= -->
+<!-- JAVASCRIPT -->
 
 <script>
 
-/* IMAGE LIGHTBOX */
+/* =========================
+   PORTFOLIO FILTER
+========================= */
 
-const galleryImages = Array.from(
-    document.querySelectorAll(".gallery-item img")
-);
+const filterButtons = document.querySelectorAll(".filter-btn");
+const galleryItems = document.querySelectorAll(".gallery-item");
+
+let currentFilter = "all";
+
+function filterGallery(category) {
+
+    currentFilter = category;
+
+    filterButtons.forEach(button => {
+
+        const active =
+            button.dataset.filter === category;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+    });
+
+    galleryItems.forEach(item => {
+
+        const matches =
+            category === "all" ||
+            item.dataset.category === category;
+
+        item.hidden = !matches;
+
+        if (matches) {
+
+            item.style.animation = "none";
+
+            void item.offsetWidth;
+
+            item.style.animation = "cardAppear .4s ease";
+
+        }
+
+    });
+
+}
+
+/* FILTER CLICK */
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterGallery(button.dataset.filter);
+
+    });
+
+});
+
+
+/* =========================
+   IMAGE LIGHTBOX
+========================= */
 
 const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const lightboxCaption = document.getElementById("lightboxCaption");
 
-const closeButton = document.getElementById("lightboxClose");
-const prevButton = document.getElementById("lightboxPrev");
-const nextButton = document.getElementById("lightboxNext");
+const lightboxImage =
+    document.getElementById("lightboxImage");
+
+const lightboxCaption =
+    document.getElementById("lightboxCaption");
+
+const closeButton =
+    document.getElementById("lightboxClose");
+
+const prevButton =
+    document.getElementById("lightboxPrev");
+
+const nextButton =
+    document.getElementById("lightboxNext");
 
 let currentImage = 0;
 
+let visibleImages = [];
+
+function updateVisibleImages() {
+
+    visibleImages = Array.from(galleryItems)
+        .filter(item => !item.hidden)
+        .map(item => item.querySelector("img"));
+
+}
+
 function showImage(index) {
 
-    if (galleryImages.length === 0) return;
+    updateVisibleImages();
+
+    if (visibleImages.length === 0) return;
 
     currentImage =
-        (index + galleryImages.length) % galleryImages.length;
+        (index + visibleImages.length) %
+        visibleImages.length;
 
-    const image = galleryImages[currentImage];
+    const image = visibleImages[currentImage];
 
     lightboxImage.src = image.src;
     lightboxImage.alt = image.alt;
@@ -908,7 +988,6 @@ function showImage(index) {
 
     document.body.style.overflow = "hidden";
 
-    closeButton.focus();
 }
 
 function closeLightbox() {
@@ -920,19 +999,33 @@ function closeLightbox() {
 }
 
 function nextImage() {
+
     showImage(currentImage + 1);
+
 }
 
 function prevImage() {
+
     showImage(currentImage - 1);
+
 }
 
-/* OPEN IMAGE */
+/* IMAGE CLICK */
 
-galleryImages.forEach((image, index) => {
+galleryItems.forEach(item => {
+
+    const image = item.querySelector("img");
 
     image.addEventListener("click", () => {
-        showImage(index);
+
+        updateVisibleImages();
+
+        const index = visibleImages.indexOf(image);
+
+        if (index !== -1) {
+            showImage(index);
+        }
+
     });
 
 });
@@ -954,9 +1047,9 @@ prevButton.addEventListener(
     prevImage
 );
 
-/* CLICK OUTSIDE TO CLOSE */
+/* CLICK OUTSIDE */
 
-lightbox.addEventListener("click", (event) => {
+lightbox.addEventListener("click", event => {
 
     if (event.target === lightbox) {
         closeLightbox();
@@ -964,9 +1057,9 @@ lightbox.addEventListener("click", (event) => {
 
 });
 
-/* KEYBOARD CONTROLS */
+/* KEYBOARD */
 
-document.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", event => {
 
     if (!lightbox.classList.contains("active")) return;
 
@@ -986,7 +1079,8 @@ document.addEventListener("keydown", (event) => {
 
 /* SCROLL REVEAL */
 
-const revealElements = document.querySelectorAll(".reveal");
+const revealElements =
+    document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
 
