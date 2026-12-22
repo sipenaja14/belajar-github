@@ -2,1281 +2,1076 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b14">
-<meta name="description" content="ARACREATIVE - Digital Creative Studio. Graphic Design, Motion Animation, Digital Content dan Digital Products.">
-<title>ARACREATIVE | Digital Creative Studio</title>
-
-<style>
-:root {
-  --bg:#0b0b14;
-  --card:#191927;
-  --purple:#9560f5;
-  --light:#b69aff;
-  --text:#f8f8fc;
-  --muted:#a5a5b5;
-  --border:rgba(255,255,255,.09);
-}
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html {scroll-behavior:smooth}
-
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
-}
-
-a {
-  color:inherit;
-  text-decoration:none;
-}
-
-button {font:inherit;cursor:pointer}
-
-.container {
-  width:min(1160px,90%);
-  margin:auto;
-}
-
-/* NAVIGATION */
-
-header {
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(11,11,20,.94);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--border);
-}
-
-.navbar {
-  height:68px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.logo {
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.logo span {color:var(--light)}
-
-.nav-links {
-  display:flex;
-  gap:25px;
-  font-size:14px;
-}
-
-.nav-links a {
-  color:#ddd;
-  transition:.3s;
-}
-
-.nav-links a:hover {color:var(--light)}
-
-/* HERO */
-
-.hero {
-  min-height:490px;
-  display:flex;
-  align-items:center;
-  background:
-    radial-gradient(ellipse at 80% 25%,#442477 0%,transparent 40%),
-    var(--bg);
-}
-
-.hero-content {
-  max-width:800px;
-  padding:85px 0;
-}
-
-.eyebrow {
-  color:var(--light);
-  font-size:13px;
-  letter-spacing:4px;
-  margin-bottom:22px;
-}
-
-.hero h1 {
-  font-size:clamp(42px,7vw,78px);
-  line-height:1.1;
-  margin-bottom:25px;
-}
-
-.gradient {color:var(--light)}
-
-.hero p {
-  color:var(--muted);
-  max-width:600px;
-}
-
-.primary-btn {
-  display:inline-block;
-  margin-top:25px;
-  padding:14px 25px;
-  border-radius:10px;
-  background:linear-gradient(120deg,#8050e8,#a05cf0);
-  color:white;
-  font-weight:bold;
-  border:0;
-  transition:.3s;
-}
-
-.primary-btn:hover {
-  transform:translateY(-3px);
-  box-shadow:0 10px 30px #8750ed44;
-}
-
-/* SECTION */
-
-section {padding:75px 0}
-
-.section-label {
-  color:var(--light);
-  font-size:12px;
-  letter-spacing:3px;
-  margin-bottom:12px;
-}
-
-.section-title {
-  font-size:34px;
-  margin-bottom:35px;
-}
-
-/* SERVICES */
-
-.services {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-
-.service-card {
-  background:linear-gradient(135deg,#211e34,#1b1b2b);
-  border:1px solid var(--border);
-  padding:30px;
-  border-radius:16px;
-  transition:.3s;
-}
-
-.service-card:hover {
-  transform:translateY(-5px);
-  border-color:var(--purple);
-}
-
-.service-number {
-  color:var(--light);
-  font-size:13px;
-  margin-bottom:28px;
-}
-
-.service-card h3 {
-  font-size:23px;
-  margin-bottom:8px;
-}
-
-.service-card p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-/* PORTFOLIO */
-
-.portfolio {background:#0e0e18}
-
-.filters {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:35px;
-}
-
-.filter-btn {
-  background:#191927;
-  border:1px solid var(--border);
-  color:#ccc;
-  padding:10px 21px;
-  border-radius:30px;
-  transition:.3s;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  background:var(--purple);
-  color:white;
-  border-color:var(--purple);
-}
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-
-.gallery-item {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:15px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.gallery-item:hover {
-  transform:translateY(-6px);
-  border-color:var(--light);
-  box-shadow:0 12px 35px #0005;
-}
-
-.gallery-item img {
-  width:100%;
-  height:230px;
-  object-fit:cover;
-  display:block;
-}
-
-.gallery-info {padding:17px}
-
-.gallery-category {
-  color:var(--light);
-  font-size:11px;
-  letter-spacing:2px;
-  margin-bottom:8px;
-}
-
-.gallery-info h3 {font-size:16px}
-
-.view-project {
-  display:inline-block;
-  margin-top:10px;
-  color:var(--light);
-  font-size:13px;
-}
-
-/* PROJECT MODAL */
-
-.modal {
-  position:fixed;
-  inset:0;
-  z-index:200;
-  background:rgba(0,0,0,.88);
-  backdrop-filter:blur(12px);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  overflow-y:auto;
-}
-
-.modal.show {display:flex}
-
-.modal-content {
-  position:relative;
-  width:min(900px,100%);
-  max-height:90vh;
-  overflow-y:auto;
-  background:#191927;
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:35px;
-  animation:appear .3s ease;
-}
-
-@keyframes appear {
-  from {opacity:0;transform:translateY(20px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-.close-modal {
-  position:absolute;
-  top:15px;
-  right:18px;
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  background:#29293a;
-  color:white;
-  border:1px solid var(--border);
-  font-size:22px;
-}
-
-.close-modal:hover {background:var(--purple)}
-
-.detail-category {
-  color:var(--light);
-  font-size:12px;
-  letter-spacing:3px;
-  margin-bottom:15px;
-}
-
-.modal-content h2 {
-  font-size:clamp(30px,5vw,42px);
-  margin-bottom:20px;
-  padding-right:30px;
-}
-
-.detail-image {
-  width:100%;
-  max-height:400px;
-  object-fit:cover;
-  border-radius:12px;
-  margin-bottom:25px;
-}
-
-.detail-description {
-  color:var(--muted);
-  margin-bottom:28px;
-}
-
-.detail-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:25px;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  padding:25px 0;
-}
-
-.detail-label {
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:7px;
-}
-
-.detail-value {font-weight:bold}
-
-.detail-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:25px;
-}
-
-.secondary-btn {
-  padding:13px 20px;
-  border-radius:9px;
-  border:0;
-  background:#29293a;
-  color:white;
-  font-weight:bold;
-}
-
-/* ABOUT */
-
-.about-content {
-  max-width:750px;
-  color:var(--muted);
-}
-
-/* CONTACT */
-
-.contact-box {
-  background:linear-gradient(130deg,#211e34,#171725);
-  border:1px solid var(--border);
-  padding:35px;
-  border-radius:16px;
-  max-width:750px;
-}
-
-.contact-box p {
-  color:var(--muted);
-  margin:12px 0 20px;
-}
-
-.contact-links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.contact-links a {
-  display:inline-block;
-  padding:13px 20px;
-  border-radius:9px;
-  font-weight:bold;
-  background:#168b58;
-  transition:.3s;
-}
-
-.contact-links a:hover {opacity:.85}
-
-.contact-links a.email {background:var(--purple)}
-
-/* BOOKING / ORDER */
-
-.booking {background:#0e0e18}
-
-.booking-intro {
-  max-width:720px;
-  color:var(--muted);
-  margin-top:-18px;
-  margin-bottom:28px;
-}
-
-.booking-form {
-  max-width:850px;
-  background:linear-gradient(135deg,#211e34,#171725);
-  border:1px solid var(--border);
-  padding:30px;
-  border-radius:16px;
-}
-
-.form-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-}
-
-.form-field {
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-}
-
-.form-field.full {grid-column:1/-1}
-
-.form-field label {
-  font-size:13px;
-  color:#e7e2f4;
-  font-weight:bold;
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width:100%;
-  padding:13px 14px;
-  border-radius:9px;
-  border:1px solid var(--border);
-  background:#10101b;
-  color:var(--text);
-  font:inherit;
-  outline:none;
-}
-
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
-  border-color:var(--light);
-  box-shadow:0 0 0 3px #9560f522;
-}
-
-.form-field textarea {
-  min-height:120px;
-  resize:vertical;
-}
-
-.form-field select option {
-  background:#191927;
-  color:white;
-}
-
-.price-estimate {
-  margin-top:22px;
-  padding:20px;
-  border:1px solid #9560f566;
-  border-radius:12px;
-  background:#9560f511;
-}
-
-.price-estimate small {
-  display:block;
-  color:var(--muted);
-  margin-bottom:5px;
-}
-
-.price-estimate strong {
-  font-size:28px;
-  color:var(--light);
-}
-
-.price-note {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:7px;
-}
-
-.booking-submit {
-  margin-top:22px;
-  width:100%;
-  font:inherit;
-  cursor:pointer;
-}
-
-.form-hint {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:12px;
-}
-
-/* FOOTER */
-
-footer {
-  border-top:1px solid var(--border);
-  padding:28px 0;
-  color:var(--muted);
-  text-align:center;
-  font-size:13px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-  .gallery {grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:600px) {
-  .nav-links {gap:12px;font-size:11px}
-  .logo {font-size:18px}
-  .hero {min-height:420px}
-
-  .services,
-  .gallery,
-  .detail-grid {
-    grid-template-columns:1fr;
-  }
-
-  .gallery-item img {height:220px}
-  .modal-content {padding:25px 18px}
-  .section-title {font-size:28px}
-
-  .form-grid {grid-template-columns:1fr}
-  .form-field.full {grid-column:auto}
-  .booking-form {padding:22px 17px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ARA BOUQUET | Flowers Made With Love</title>
+  <meta name="description" content="ARA BOUQUET menyediakan buket bunga cantik untuk ulang tahun, wisuda, anniversary, dan momen istimewa lainnya.">
+  <meta name="theme-color" content="#f8edef">
+
+  <style>
+    :root {
+      --blush: #f8edef;
+      --pink: #e8c8ce;
+      --cream: #f7f1e8;
+      --sage: #c8d2be;
+      --mauve: #8c6d70;
+      --dark: #554447;
+      --white: #fffdfb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      background: rgba(255,253,251,.96);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #f2e4e5;
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--mauve);
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .logo small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-align: center;
+      margin-top: -7px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    .nav-links a:hover {
+      color: #bd8290;
+    }
+
+    .nav-order {
+      background: var(--mauve);
+      color: white;
+      padding: 10px 19px;
+      border-radius: 30px;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: linear-gradient(120deg, #f8edef, #f7f1e8);
+      padding: 75px 0;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow {
+      color: #a77b83;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 67px);
+      line-height: 1.12;
+      font-weight: normal;
+      color: #76585e;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      color: #bd8290;
+    }
+
+    .hero p {
+      font-family: Arial, sans-serif;
+      color: #806d6e;
+      max-width: 430px;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      background: var(--mauve);
+      color: white;
+      padding: 13px 27px;
+      border-radius: 30px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .button:hover {
+      background: #705358;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      height: 450px;
+      border-radius: 48% 48% 12px 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(120,80,85,.12);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* GENERAL SECTION */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      color: #76585e;
+      font-size: 37px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #947f80;
+    }
+
+    /* ABOUT STRIP */
+
+    .intro {
+      background: var(--white);
+      text-align: center;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .intro p {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #806d6e;
+    }
+
+    /* PRODUCTS */
+
+    .products {
+      background: #fcf7f5;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(100,70,70,.06);
+      transition: .3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 13px 30px rgba(100,70,70,.12);
+    }
+
+    .product-image {
+      height: 310px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 22px;
+      text-align: center;
+    }
+
+    .product-info h3 {
+      color: #76585e;
+      font-size: 21px;
+      font-weight: normal;
+      margin-bottom: 5px;
+    }
+
+    .product-info p {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #947f80;
+      margin-bottom: 17px;
+    }
+
+    .detail-button {
+      background: transparent;
+      border: 1px solid #c99da5;
+      color: #987078;
+      border-radius: 25px;
+      padding: 9px 22px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    .detail-button:hover {
+      background: var(--blush);
+    }
+
+    /* OCCASIONS */
+
+    .occasions {
+      background: var(--cream);
+    }
+
+    .occasion-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .occasion {
+      background: white;
+      text-align: center;
+      padding: 28px 12px;
+      border-radius: 12px;
+    }
+
+    .occasion span {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .occasion h3 {
+      font-size: 17px;
+      font-weight: normal;
+      color: #76585e;
+    }
+
+    .occasion p {
+      font: 11px Arial, sans-serif;
+      color: #947f80;
+      margin-top: 5px;
+    }
+
+    /* ORDER */
+
+    .order-section {
+      background: #fffdfb;
+    }
+
+    .order-wrapper {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .order-note {
+      background: var(--blush);
+      padding: 35px;
+      border-radius: 15px;
+    }
+
+    .order-note h3 {
+      color: #76585e;
+      font-size: 27px;
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    .order-note p {
+      font: 13px/1.9 Arial, sans-serif;
+      color: #806d6e;
+    }
+
+    .order-form {
+      background: white;
+      border: 1px solid #f0e4e3;
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      font: 12px Arial, sans-serif;
+      color: #76585e;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #eadcdd;
+      border-radius: 7px;
+      background: #fffdfb;
+      color: var(--dark);
+      outline: none;
+      font: 13px Arial, sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #c99da5;
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .full-button {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: #f8edef;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: #76585e;
+      font-size: 37px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .contact p {
+      font: 13px Arial, sans-serif;
+      color: #806d6e;
+      margin-bottom: 25px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #76585e;
+      color: #fff5f4;
+      text-align: center;
+      padding: 28px 15px;
+      font: 11px Arial, sans-serif;
+    }
+
+    footer strong {
+      letter-spacing: 3px;
+      font-size: 15px;
+    }
+
+    /* MODAL */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(50,35,38,.65);
+      z-index: 200;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      width: min(750px, 100%);
+      border-radius: 15px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: 100%;
+      min-height: 350px;
+      object-fit: cover;
+    }
+
+    .modal-text {
+      padding: 35px;
+      align-self: center;
+    }
+
+    .modal-text h3 {
+      color: #76585e;
+      font-size: 27px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .modal-text p {
+      font: 13px/1.8 Arial, sans-serif;
+      color: #806d6e;
+      margin-bottom: 22px;
+    }
+
+    .close-modal {
+      position: absolute;
+      right: 13px;
+      top: 8px;
+      border: none;
+      background: white;
+      color: #76585e;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 23px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+      .navbar {
+        flex-wrap: wrap;
+        padding: 15px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+        font-size: 11px;
+      }
+
+      .nav-order {
+        padding: 7px 12px;
+      }
+
+      .hero {
+        padding: 50px 0;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .hero-image {
+        height: 350px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .product-image {
+        height: 230px;
+      }
+
+      .occasion-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .order-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-content {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-content img {
+        height: 250px;
+        min-height: 250px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        height: 320px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .section-heading h2,
+      .contact h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">
+        ARA BOUQUET
+        <small>FLOWERS MADE WITH LOVE</small>
+      </a>
 
-<header>
-  <div class="container navbar">
-    <a href="#home" class="logo">ARA<span>CREATIVE.</span></a>
+      <nav class="nav-links">
+        <a href="#home">Beranda</a>
+        <a href="#about">Tentang</a>
+        <a href="#products">Katalog</a>
+        <a href="#order">Pemesanan</a>
+        <a href="#contact" class="nav-order">Hubungi Kami</a>
+      </nav>
+    </div>
+  </header>
 
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#booking">Pesan</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
 
-<!-- HERO -->
+      <div>
+        <div class="eyebrow">A little beauty in every bouquet</div>
 
-<section class="hero" id="home">
-  <div class="container hero-content">
-    <div class="eyebrow">DIGITAL CREATIVE STUDIO</div>
+        <h1>
+          Bunga indah,<br>
+          untuk momen <em>istimewa.</em>
+        </h1>
 
-    <h1>
-      Turning Ideas Into
-      <span class="gradient">Visual Experiences.</span>
-    </h1>
+        <p>
+          Hadirkan kebahagiaan melalui rangkaian bunga
+          yang dibuat dengan penuh cinta dan perhatian.
+          Karena setiap momen layak menjadi kenangan indah.
+        </p>
 
-    <p>
-      Selamat datang di ARACREATIVE. Ruang kreatif untuk desain visual,
-      animasi digital, dan karya kreatif lainnya.
-    </p>
-
-    <a href="#projects" class="primary-btn">Jelajahi Karya →</a>
-  </div>
-</section>
-
-<!-- SERVICES -->
-
-<section id="services">
-  <div class="container">
-    <div class="section-label">WHAT WE DO</div>
-    <h2 class="section-title">Creative Services</h2>
-
-    <div class="services">
-      <div class="service-card">
-        <div class="service-number">01 / DESIGN</div>
-        <h3>Graphic Design</h3>
-        <p>Poster, banner, logo, dan desain promosi.</p>
+        <a href="#products" class="button">Lihat Koleksi</a>
       </div>
 
-      <div class="service-card">
-        <div class="service-number">02 / MOTION</div>
-        <h3>Motion & Animation</h3>
-        <p>Animasi digital, wallpaper bergerak, dan visual storytelling.</p>
+      <div class="hero-image">
+        <img src="bouquet-01.png"
+             alt="Contoh buket bunga ARA BOUQUET"
+             fetchpriority="high">
       </div>
 
-      <div class="service-card">
-        <div class="service-number">03 / MEDIA</div>
-        <h3>Digital Content</h3>
-        <p>Thumbnail YouTube, konten media sosial, dan materi visual.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Our little story</div>
+        <h2>Made With Love</h2>
       </div>
 
-      <div class="service-card">
-        <div class="service-number">04 / PRODUCT</div>
-        <h3>Digital Products</h3>
-        <p>Template, aset kreatif, dan produk digital.</p>
+      <div class="intro">
+        <p>
+          ARA BOUQUET percaya bahwa bunga bukan sekadar hadiah.
+          Bunga adalah cara sederhana untuk menyampaikan rasa
+          sayang, terima kasih, kebahagiaan, dan perhatian.
+          Kami ingin membantu setiap orang memberikan hadiah
+          yang berkesan untuk orang-orang tersayang.
+        </p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PORTFOLIO -->
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="container">
 
-<section class="portfolio" id="projects">
-  <div class="container">
-    <div class="section-label">OUR CREATIVE WORK</div>
-    <h2 class="section-title">Selected Projects</h2>
+      <div class="section-heading">
+        <div class="eyebrow">Our collection</div>
+        <h2>Koleksi Buket</h2>
+        <p>Temukan rangkaian bunga untuk momen spesialmu.</p>
+      </div>
 
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="design">Design</button>
-      <button class="filter-btn" data-filter="motion">Motion</button>
-      <button class="filter-btn" data-filter="media">Media</button>
-      <button class="filter-btn" data-filter="products">Products</button>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="bouquet-01.png"
+                 alt="Blush Rose Bouquet"
+                 loading="lazy">
+          </div>
+          <div class="product-info">
+            <h3>Blush Rose Bouquet</h3>
+            <p>Rangkaian mawar pink dan ivory yang elegan.</p>
+            <button class="detail-button"
+              onclick="showProduct(0)">
+              Lihat Detail
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="bouquet-02.png"
+                 alt="Pastel Dream Bouquet"
+                 loading="lazy">
+          </div>
+          <div class="product-info">
+            <h3>Pastel Dream Bouquet</h3>
+            <p>Perpaduan bunga pastel yang lembut dan manis.</p>
+            <button class="detail-button"
+              onclick="showProduct(1)">
+              Lihat Detail
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="bouquet-03.png"
+                 alt="Sweet Peach Bouquet"
+                 loading="lazy">
+          </div>
+          <div class="product-info">
+            <h3>Sweet Peach Bouquet</h3>
+            <p>Nuansa peach dan cream untuk hadiah istimewa.</p>
+            <button class="detail-button"
+              onclick="showProduct(2)">
+              Lihat Detail
+            </button>
+          </div>
+        </article>
+
+      </div>
     </div>
+  </section>
 
-    <div class="gallery" id="gallery"></div>
-  </div>
-</section>
+  <!-- OCCASIONS -->
+  <section class="occasions">
+    <div class="container">
 
-<!-- ABOUT -->
+      <div class="section-heading">
+        <div class="eyebrow">For every special moment</div>
+        <h2>Untuk Setiap Momen</h2>
+        <p>Satu buket, banyak cerita indah.</p>
+      </div>
 
-<section id="about">
-  <div class="container">
-    <div class="section-label">ABOUT OUR STUDIO</div>
-    <h2 class="section-title">About ARACREATIVE</h2>
+      <div class="occasion-grid">
 
-    <div class="about-content">
+        <div class="occasion">
+          <span>🎓</span>
+          <h3>Wisuda</h3>
+          <p>Rayakan pencapaian istimewa.</p>
+        </div>
+
+        <div class="occasion">
+          <span>🎂</span>
+          <h3>Ulang Tahun</h3>
+          <p>Hadiah manis untuk orang tersayang.</p>
+        </div>
+
+        <div class="occasion">
+          <span>💗</span>
+          <h3>Anniversary</h3>
+          <p>Ungkapkan cinta dengan bunga.</p>
+        </div>
+
+        <div class="occasion">
+          <span>🌷</span>
+          <h3>Special Gift</h3>
+          <p>Untuk kejutan di hari istimewa.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section class="order-section" id="order">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Let's make someone smile</div>
+        <h2>Pesan Buketmu</h2>
+        <p>Isi detail pesanan dan lanjutkan melalui WhatsApp.</p>
+      </div>
+
+      <div class="order-wrapper">
+
+        <div class="order-note">
+          <h3>A bouquet full of feelings.</h3>
+          <p>
+            Setiap buket memiliki cerita tersendiri.
+            Ceritakan buket seperti apa yang kamu inginkan.
+            Kamu juga bisa menentukan warna, ukuran,
+            kartu ucapan, dan tanggal kebutuhan.
+            <br><br>
+            Tim ARA BOUQUET akan membantu menindaklanjuti
+            detail pesanan melalui WhatsApp.
+            <br><br>
+            Harga dan ketersediaan akan dikonfirmasi
+            sebelum pesanan diproses.
+          </p>
+        </div>
+
+        <form class="order-form" id="orderForm">
+
+          <div class="form-group">
+            <label for="customer">Nama Pemesan *</label>
+            <input id="customer" type="text"
+                   placeholder="Masukkan nama lengkap"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Nomor WhatsApp *</label>
+            <input id="phone" type="tel"
+                   placeholder="Contoh: 08xxxxxxxxxx"
+                   required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bouquet">Pilihan Buket *</label>
+              <select id="bouquet" required>
+                <option value="">Pilih buket</option>
+                <option>Blush Rose Bouquet</option>
+                <option>Pastel Dream Bouquet</option>
+                <option>Sweet Peach Bouquet</option>
+                <option>Custom Bouquet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="size">Ukuran Buket</label>
+              <select id="size">
+                <option>Small</option>
+                <option selected>Medium</option>
+                <option>Large</option>
+                <option>Custom</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="color">Warna Dominan</label>
+              <select id="color">
+                <option>Pink</option>
+                <option>Putih / Ivory</option>
+                <option>Peach</option>
+                <option>Ungu Pastel</option>
+                <option>Merah</option>
+                <option>Campuran</option>
+                <option>Custom</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="occasion">Keperluan</label>
+              <select id="occasion">
+                <option>Wisuda</option>
+                <option>Ulang Tahun</option>
+                <option>Anniversary</option>
+                <option>Hadiah</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Tanggal Dibutuhkan</label>
+            <input id="date" type="date">
+          </div>
+
+          <div class="form-group">
+            <label for="address">Alamat / Lokasi Pengiriman</label>
+            <textarea id="address"
+              placeholder="Tuliskan alamat atau lokasi pengiriman"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Kartu Ucapan / Catatan Khusus</label>
+            <textarea id="message"
+              placeholder="Tuliskan pesan kartu ucapan atau permintaan khusus"></textarea>
+          </div>
+
+          <button type="submit" class="button full-button">
+            Kirim Pesanan Melalui WhatsApp
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="eyebrow">We would love to hear from you</div>
+      <h2>Let's Create Something Beautiful</h2>
       <p>
-        ARACREATIVE adalah studio kreatif digital yang berfokus pada
-        pengembangan desain visual, animasi, konten digital, dan produk kreatif.
-        Kami percaya setiap ide memiliki potensi untuk menjadi pengalaman
-        visual yang menarik, unik, dan berkesan.
+        Ada pertanyaan atau ingin konsultasi buket?
+        Hubungi ARA BOUQUET melalui WhatsApp.
       </p>
-    </div>
-  </div>
-</section>
-
-<!-- BOOKING / PEMESANAN PROYEK -->
-
-<section class="booking" id="booking">
-  <div class="container">
-    <div class="section-label">START A PROJECT</div>
-    <h2 class="section-title">Pesan Layanan Kreatif</h2>
-
-    <p class="booking-intro">
-      Ceritakan kebutuhan proyek kamu. Pilih layanan dan paket untuk melihat
-      estimasi awal, lalu kirim brief melalui WhatsApp.
-    </p>
-
-    <form class="booking-form" id="bookingForm">
-      <div class="form-grid">
-
-        <div class="form-field">
-          <label for="clientName">Nama kamu *</label>
-          <input
-            id="clientName"
-            name="clientName"
-            type="text"
-            placeholder="Masukkan nama"
-            required
-          >
-        </div>
-
-        <div class="form-field">
-          <label for="clientEmail">Email (opsional)</label>
-          <input
-            id="clientEmail"
-            name="clientEmail"
-            type="email"
-            placeholder="nama@email.com"
-          >
-        </div>
-
-        <div class="form-field">
-          <label for="serviceType">Jenis layanan *</label>
-          <select id="serviceType" name="serviceType" required>
-            <option value="design">Graphic Design</option>
-            <option value="motion">Motion & Animation</option>
-            <option value="media">Digital Content</option>
-            <option value="products">Digital Products</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="servicePackage">Paket layanan *</label>
-          <select id="servicePackage" name="servicePackage" required>
-            <option value="basic">Basic</option>
-            <option value="standard">Standard</option>
-            <option value="premium">Premium</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="deadline">Target selesai</label>
-          <select id="deadline" name="deadline">
-            <option value="Fleksibel">Fleksibel / diskusi</option>
-            <option value="3-5 hari">3–5 hari</option>
-            <option value="1-2 minggu">1–2 minggu</option>
-            <option value="Lebih dari 2 minggu">Lebih dari 2 minggu</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="quantity">Jumlah / durasi pekerjaan</label>
-          <input
-            id="quantity"
-            name="quantity"
-            type="text"
-            placeholder="Contoh: 2 desain atau video 30 detik"
-          >
-        </div>
-
-        <div class="form-field full">
-          <label for="projectBrief">Ceritakan detail proyek *</label>
-          <textarea
-            id="projectBrief"
-            name="projectBrief"
-            placeholder="Tuliskan konsep, ukuran, referensi, tujuan, atau kebutuhan khusus..."
-            required
-          ></textarea>
-        </div>
-
-      </div>
-
-      <div class="price-estimate" aria-live="polite">
-        <small>Estimasi awal biaya</small>
-        <strong id="estimatedPrice">Rp150.000</strong>
-
-        <div class="price-note">
-          Harga ini merupakan simulasi awal dan dapat berubah setelah brief ditinjau.
-        </div>
-      </div>
-
-      <button type="submit" class="primary-btn booking-submit">
-        Kirim Brief via WhatsApp →
-      </button>
-
-      <p class="form-hint">
-        Dengan menekan tombol, WhatsApp akan terbuka dengan ringkasan pesanan.
-        Pesan belum terkirim sampai kamu menekan tombol Kirim di WhatsApp.
-      </p>
-    </form>
-  </div>
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-  <div class="container">
-    <div class="section-label">LET'S WORK TOGETHER</div>
-    <h2 class="section-title">Start Your Project</h2>
-
-    <div class="contact-box">
-      <h3>Have a creative idea?</h3>
-
-      <p>
-        Ceritakan kebutuhan proyek kamu. Mari kita wujudkan
-        ide kreatif menjadi karya visual.
-      </p>
-
-      <div class="contact-links">
-        <a id="waLink" href="#" target="_blank" rel="noopener">
-          WhatsApp →
-        </a>
-
-        <a id="emailLink" class="email" href="#">
-          Email →
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="container">
-    © 2026 ARACREATIVE. All Rights Reserved.
-  </div>
-</footer>
-
-<!-- DETAIL MODAL -->
-
-<div class="modal" id="projectModal" aria-hidden="true">
-  <div
-    class="modal-content"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="detailTitle"
-  >
-
-    <button
-      class="close-modal"
-      id="closeModal"
-      aria-label="Tutup"
-    >&times;</button>
-
-    <div class="detail-category" id="detailCategory"></div>
-    <h2 id="detailTitle"></h2>
-
-    <img
-      id="detailImage"
-      class="detail-image"
-      src=""
-      alt=""
-    >
-
-    <p class="detail-description" id="detailDescription"></p>
-
-    <div class="detail-grid">
-      <div>
-        <div class="detail-label">PROJECT CATEGORY</div>
-        <div class="detail-value" id="detailProjectCategory"></div>
-      </div>
-
-      <div>
-        <div class="detail-label">TOOLS & SOFTWARE</div>
-        <div class="detail-value" id="detailTools"></div>
-      </div>
-
-      <div>
-        <div class="detail-label">PROJECT TYPE</div>
-        <div class="detail-value" id="detailType"></div>
-      </div>
-
-      <div>
-        <div class="detail-label">STUDIO</div>
-        <div class="detail-value">ARACREATIVE</div>
-      </div>
-    </div>
-
-    <div class="detail-actions">
-      <button class="secondary-btn" id="backButton">
-        ← Kembali ke Portfolio
-      </button>
-
-      <a href="#booking" class="primary-btn" id="discussButton">
-        Diskusikan Proyek →
+      <a class="button"
+         href="https://wa.me/6281253664234"
+         target="_blank" rel="noopener">
+        Chat WhatsApp
       </a>
     </div>
-  </div>
-</div>
+  </section>
 
-<script>
+  <!-- FOOTER -->
+  <footer>
+    <strong>ARA BOUQUET</strong>
+    <p>Flowers Made With Love</p>
+    <p>© <span id="year"></span> ARA BOUQUET. All Rights Reserved.</p>
+  </footer>
 
-/* ===================================
-   1. DATA PROYEK PORTFOLIO
-=================================== */
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal" id="productModal"
+       onclick="closeOutside(event)">
 
-const projects = [
-  {
-    id:1,
-    title:"Solar Energy Project",
-    image:"1.png",
-    category:"design",
-    description:"Visual pembangkit listrik tenaga surya yang menampilkan teknologi energi terbarukan dan pemanfaatan panel surya.",
-    type:"Creative Visual",
-    tools:"Digital Image Editing"
-  },
-  {
-    id:2,
-    title:"Business Meeting",
-    image:"10.png",
-    category:"design",
-    description:"Visual pertemuan dan diskusi bisnis profesional dalam lingkungan kerja modern.",
-    type:"Corporate Visual",
-    tools:"Digital Image Editing"
-  },
-  {
-    id:3,
-    title:"Corporate Team",
-    image:"13.png",
-    category:"media",
-    description:"Visual tim profesional yang sedang berdiskusi di ruang kantor modern.",
-    type:"Digital Content",
-    tools:"Digital Image Editing"
-  },
-  {
-    id:4,
-    title:"Hijab Portrait",
-    image:"17.png",
-    category:"media",
-    description:"Potret perempuan berhijab dengan nuansa interior yang lembut dan elegan.",
-    type:"Portrait Visual",
-    tools:"Digital Image Editing"
-  },
-  {
-    id:5,
-    title:"Electric Vehicle",
-    image:"7 (1).png",
-    category:"products",
-    description:"Visual kendaraan listrik yang sedang mengisi daya di stasiun pengisian modern.",
-    type:"Technology Visual",
-    tools:"Digital Image Editing"
-  }
-];
+    <div class="modal-content">
+      <button class="close-modal"
+              onclick="closeModal()">×</button>
 
-/* ===================================
-   2. RENDER PORTFOLIO
-=================================== */
+      <img id="modalImage" src="" alt="Detail buket">
 
-const gallery = document.getElementById("gallery");
+      <div class="modal-text">
+        <div class="eyebrow">ARA BOUQUET COLLECTION</div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
 
-/*
-  Nama file di-encode agar spasi pada "7 (1).png"
-  dapat dibaca dengan benar oleh browser.
-  Parameter versi membantu menghindari cache lama.
-*/
-
-function projectImageUrl(filename) {
-  return "./" + encodeURIComponent(filename) + "?v=20261222";
-}
-
-function renderProjects(filter="all") {
-  gallery.innerHTML="";
-
-  const filtered = projects.filter(project =>
-    filter==="all" || project.category===filter
-  );
-
-  filtered.forEach(project => {
-    const card=document.createElement("article");
-
-    card.className="gallery-item";
-    card.tabIndex=0;
-    card.setAttribute("role","button");
-    card.setAttribute("aria-label","Lihat "+project.title);
-
-    card.innerHTML=`
-      <img
-        src="${projectImageUrl(project.image)}"
-        alt="${project.title}"
-        loading="lazy"
-        onerror="this.alt='Gambar tidak dapat dimuat: ${project.title}'"
-      >
-
-      <div class="gallery-info">
-        <div class="gallery-category">
-          ${project.category.toUpperCase()}
-        </div>
-
-        <h3>${project.title}</h3>
-
-        <span class="view-project">Lihat Detail →</span>
+        <button class="button" onclick="orderProduct()">
+          Pesan Sekarang
+        </button>
       </div>
-    `;
+    </div>
+  </div>
 
-    card.addEventListener("click",()=>openProject(project.id));
-
-    card.addEventListener("keydown",event=>{
-      if(event.key==="Enter" || event.key===" ") {
-        event.preventDefault();
-        openProject(project.id);
+  <script>
+    // DATA PRODUK CONTOH
+    const products = [
+      {
+        name: "Blush Rose Bouquet",
+        image: "bouquet-01.png",
+        description:
+          "Buket bernuansa blush pink dan ivory dengan tampilan romantis dan elegan. Cocok untuk hadiah ulang tahun, anniversary, maupun momen istimewa."
+      },
+      {
+        name: "Pastel Dream Bouquet",
+        image: "bouquet-02.png",
+        description:
+          "Rangkaian bunga bernuansa pastel yang lembut dan manis. Pilihan cantik untuk menyampaikan perhatian dan kasih sayang."
+      },
+      {
+        name: "Sweet Peach Bouquet",
+        image: "bouquet-03.png",
+        description:
+          "Perpaduan warna peach, cream, dan blush yang hangat. Cocok untuk hadiah wisuda, ulang tahun, dan kejutan spesial."
       }
-    });
+    ];
 
-    gallery.appendChild(card);
-  });
+    let selectedProduct = null;
 
-  if(filtered.length===0) {
-    gallery.textContent="Belum ada proyek dalam kategori ini.";
-  }
-}
+    function showProduct(index) {
+      selectedProduct = products[index];
 
-/* ===================================
-   3. FILTER KATEGORI
-=================================== */
+      document.getElementById("modalImage").src =
+        selectedProduct.image;
 
-document.querySelectorAll(".filter-btn").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".filter-btn").forEach(item=>{
-      item.classList.remove("active");
-    });
+      document.getElementById("modalTitle").textContent =
+        selectedProduct.name;
 
-    button.classList.add("active");
-    renderProjects(button.dataset.filter);
-  });
-});
+      document.getElementById("modalDescription").textContent =
+        selectedProduct.description;
 
-/* ===================================
-   4. DETAIL PROYEK DINAMIS
-=================================== */
+      document.getElementById("productModal")
+        .classList.add("active");
+    }
 
-const modal=document.getElementById("projectModal");
+    function closeModal() {
+      document.getElementById("productModal")
+        .classList.remove("active");
+    }
 
-function openProject(id) {
-  const project=projects.find(item=>item.id===id);
-  if(!project) return;
+    function closeOutside(event) {
+      if (event.target.id === "productModal") {
+        closeModal();
+      }
+    }
 
-  document.getElementById("detailCategory").textContent=
-    project.category.toUpperCase();
+    function orderProduct() {
+      if (selectedProduct) {
+        document.getElementById("bouquet").value =
+          selectedProduct.name;
+      }
 
-  document.getElementById("detailTitle").textContent=
-    project.title;
+      closeModal();
 
-  document.getElementById("detailImage").src=
-    projectImageUrl(project.image);
+      document.getElementById("order")
+        .scrollIntoView({ behavior: "smooth" });
+    }
 
-  document.getElementById("detailImage").alt=
-    project.title;
+    // FORM PESANAN WHATSAPP
+    document.getElementById("orderForm")
+      .addEventListener("submit", function(event) {
 
-  document.getElementById("detailDescription").textContent=
-    project.description;
+        event.preventDefault();
 
-  document.getElementById("detailProjectCategory").textContent=
-    project.category.toUpperCase();
+        const customer =
+          document.getElementById("customer").value.trim();
 
-  document.getElementById("detailTools").textContent=
-    project.tools;
+        const phone =
+          document.getElementById("phone").value.trim();
 
-  document.getElementById("detailType").textContent=
-    project.type;
+        const bouquet =
+          document.getElementById("bouquet").value;
 
-  modal.classList.add("show");
-  modal.setAttribute("aria-hidden","false");
-  document.body.style.overflow="hidden";
+        const size =
+          document.getElementById("size").value;
 
-  document.getElementById("closeModal").focus();
-}
+        const color =
+          document.getElementById("color").value;
 
-/* ===================================
-   5. TUTUP DETAIL PROYEK
-=================================== */
+        const occasion =
+          document.getElementById("occasion").value;
 
-function closeProject() {
-  modal.classList.remove("show");
-  modal.setAttribute("aria-hidden","true");
-  document.body.style.overflow="";
-}
+        const date =
+          document.getElementById("date").value || "-";
 
-document.getElementById("closeModal")
-  .addEventListener("click",closeProject);
-
-document.getElementById("backButton")
-  .addEventListener("click",closeProject);
-
-modal.addEventListener("click",event=>{
-  if(event.target===modal) closeProject();
-});
-
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape" && modal.classList.contains("show")) {
-    closeProject();
-  }
-});
+        const address =
+          document.getElementById("address").value.trim() || "-";
 
-document.getElementById("discussButton")
-  .addEventListener("click",closeProject);
-
-/* ===================================
-   6. WHATSAPP DAN GMAIL
-=================================== */
-
-const whatsappNumber="6281253664234";
-const contactEmail="ajengrisa2013@gmail.com";
-
-const contactMessage=
-  "Halo ARACREATIVE, saya ingin mendiskusikan proyek kreatif.";
-
-const waLink=document.getElementById("waLink");
-
-waLink.href=
-  "https://wa.me/"+whatsappNumber+
-  "?text="+encodeURIComponent(contactMessage);
-
-// Gmail langsung melalui browser
-
-const emailSubject="Diskusi Proyek ARACREATIVE";
-
-const emailBody=
-  "Halo ARACREATIVE,\n\n"+
-  "Saya ingin mendiskusikan proyek kreatif.\n\n"+
-  "Berikut detail kebutuhan proyek saya:\n\n"+
-  "Terima kasih.";
+        const message =
+          document.getElementById("message").value.trim() || "-";
 
-const gmailURL=
-  "https://mail.google.com/mail/?view=cm&fs=1"+
-  "&to="+encodeURIComponent(contactEmail)+
-  "&su="+encodeURIComponent(emailSubject)+
-  "&body="+encodeURIComponent(emailBody);
+        const text =
+`🌷 *PESANAN ARA BOUQUET*
 
-const emailButton=document.getElementById("emailLink");
+Nama: ${customer}
+Nomor WhatsApp: ${phone}
 
-emailButton.href=gmailURL;
-emailButton.target="_blank";
-emailButton.rel="noopener noreferrer";
+*DETAIL PESANAN*
+Pilihan Buket: ${bouquet}
+Ukuran: ${size}
+Warna Dominan: ${color}
+Keperluan: ${occasion}
+Tanggal Dibutuhkan: ${date}
 
-/* ===================================
-   7. SISTEM PEMESANAN DAN ESTIMASI
-=================================== */
+Alamat Pengiriman:
+${address}
 
-const serviceNames = {
-  design: "Graphic Design",
-  motion: "Motion & Animation",
-  media: "Digital Content",
-  products: "Digital Products"
-};
+Kartu Ucapan / Catatan:
+${message}
 
-const packageNames = {
-  basic: "Basic",
-  standard: "Standard",
-  premium: "Premium"
-};
+Mohon informasi harga dan ketersediaan produk.
 
-/*
-  HARGA SIMULASI.
-  Silakan ubah sesuai harga resmi ARACREATIVE.
-*/
+Terima kasih 🌸`;
 
-const samplePrices = {
-  design: {
-    basic:150000,
-    standard:300000,
-    premium:500000
-  },
-
-  motion: {
-    basic:500000,
-    standard:900000,
-    premium:1500000
-  },
-
-  media: {
-    basic:100000,
-    standard:250000,
-    premium:400000
-  },
-
-  products: {
-    basic:75000,
-    standard:150000,
-    premium:300000
-  }
-};
-
-const serviceTypeInput =
-  document.getElementById("serviceType");
-
-const servicePackageInput =
-  document.getElementById("servicePackage");
-
-const estimatedPrice =
-  document.getElementById("estimatedPrice");
-
-function formatRupiah(amount) {
-  return new Intl.NumberFormat("id-ID", {
-    style:"currency",
-    currency:"IDR",
-    maximumFractionDigits:0
-  }).format(amount);
-}
-
-function updateEstimate() {
-  const service=serviceTypeInput.value;
-  const packageType=servicePackageInput.value;
-
-  const price=samplePrices[service][packageType];
-
-  estimatedPrice.textContent=formatRupiah(price);
-}
-
-serviceTypeInput.addEventListener("change",updateEstimate);
-
-servicePackageInput.addEventListener("change",updateEstimate);
-
-/* ===================================
-   8. KIRIM PESANAN KE WHATSAPP
-=================================== */
-
-document.getElementById("bookingForm")
-.addEventListener("submit",function(event) {
-
-  event.preventDefault();
-
-  const clientName =
-    document.getElementById("clientName").value.trim();
-
-  const clientEmail =
-    document.getElementById("clientEmail").value.trim();
-
-  const service = serviceTypeInput.value;
-
-  const packageType = servicePackageInput.value;
-
-  const deadline =
-    document.getElementById("deadline").value;
-
-  const quantity =
-    document.getElementById("quantity").value.trim()
-    || "Belum ditentukan";
-
-  const brief =
-    document.getElementById("projectBrief").value.trim();
-
-  const price =
-    samplePrices[service][packageType];
-
-  if(!clientName || !brief) {
-    alert("Mohon isi nama dan detail proyek terlebih dahulu.");
-    return;
-  }
-
-  const orderMessage =
-    "Halo ARACREATIVE, saya ingin mengajukan pemesanan proyek.\n\n" +
-
-    "DETAIL PEMESANAN\n" +
-
-    "Nama: " + clientName + "\n" +
-
-    "Email: " + (clientEmail || "Tidak dicantumkan") + "\n" +
-
-    "Layanan: " + serviceNames[service] + "\n" +
-
-    "Paket: " + packageNames[packageType] + "\n" +
-
-    "Estimasi awal: " + formatRupiah(price) + "\n" +
-
-    "Target selesai: " + deadline + "\n" +
-
-    "Jumlah/durasi: " + quantity + "\n\n" +
-
-    "BRIEF PROYEK\n" +
-
-    brief + "\n\n" +
-
-    "Mohon informasi mengenai proses dan penawaran final. Terima kasih.";
-
-  const whatsappURL =
-    "https://wa.me/" + whatsappNumber +
-    "?text=" + encodeURIComponent(orderMessage);
-
-  window.open(
-    whatsappURL,
-    "_blank",
-    "noopener,noreferrer"
-  );
-});
-
-/* ===================================
-   9. JALANKAN WEBSITE
-=================================== */
-
-updateEstimate();
-renderProjects();
-
-</script>
+        const whatsapp =
+          "https://wa.me/6281253664234?text=" +
+          encodeURIComponent(text);
+
+        window.open(whatsapp, "_blank");
+      });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
