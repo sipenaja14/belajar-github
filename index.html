@@ -9,9 +9,6 @@
 <meta name="description" content="ARACREATIVE Digital Creative Studio - Graphic Design, Motion, Digital Content and Digital Products.">
 
 <style>
-
-/* GLOBAL */
-
 * {
     margin: 0;
     padding: 0;
@@ -42,7 +39,7 @@ a {
     color: inherit;
 }
 
-button {
+button, input, textarea, select {
     font-family: inherit;
 }
 
@@ -82,7 +79,7 @@ header {
 
 .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 25px;
 }
 
 .nav-links a {
@@ -101,7 +98,6 @@ header {
     min-height: 570px;
     display: flex;
     align-items: center;
-
     background:
     radial-gradient(
         ellipse at 85% 25%,
@@ -160,7 +156,7 @@ header {
     box-shadow: 0 10px 30px rgba(139,92,246,.3);
 }
 
-/* GENERAL SECTION */
+/* SECTION */
 
 section {
     padding: 90px 0;
@@ -240,7 +236,7 @@ section {
     margin-bottom: 30px;
 }
 
-/* FILTER BUTTONS */
+/* FILTER */
 
 .filter-buttons {
     display: flex;
@@ -300,7 +296,6 @@ section {
 .gallery-item:hover {
     transform: translateY(-7px);
     border-color: var(--purple);
-    box-shadow: 0 15px 35px rgba(0,0,0,.25);
 }
 
 .gallery-item img {
@@ -348,11 +343,9 @@ section {
     position: fixed;
     inset: 0;
     z-index: 9999;
-
     display: none;
     align-items: center;
     justify-content: center;
-
     padding: 35px;
     background: rgba(5,5,12,.97);
     backdrop-filter: blur(12px);
@@ -379,7 +372,6 @@ section {
 
 .lightbox-content p {
     margin-top: 15px;
-    color: white;
 }
 
 .lightbox-close {
@@ -391,10 +383,6 @@ section {
     color: white;
     font-size: 38px;
     cursor: pointer;
-}
-
-.lightbox-close:hover {
-    color: var(--purple);
 }
 
 .lightbox-nav {
@@ -409,11 +397,6 @@ section {
     color: white;
     font-size: 20px;
     cursor: pointer;
-    transition: .3s;
-}
-
-.lightbox-nav:hover {
-    background: var(--purple2);
 }
 
 .lightbox-nav.prev {
@@ -424,20 +407,195 @@ section {
     right: 25px;
 }
 
-/* CONTACT */
+/* CONTACT SECTION */
 
 .contact-section {
-    text-align: center;
     background:
     radial-gradient(
-        ellipse at center,
+        ellipse at 80% 20%,
         rgba(112,65,210,.2),
-        transparent 65%
+        transparent 55%
+    ),
+    #0d0e18;
+}
+
+.contact-heading {
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.contact-heading p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 45px;
+    align-items: start;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-info-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(167,139,250,.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.contact-info-card h3 {
+    font-size: 16px;
+}
+
+.contact-info-card p {
+    color: var(--muted);
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.contact-info-card a:hover {
+    color: var(--purple);
+}
+
+/* FORM */
+
+.contact-form {
+    padding: 35px;
+    background: linear-gradient(
+        145deg,
+        #191a2b,
+        #151624
+    );
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.contact-form h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #10111c;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(167,139,250,.1);
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-group select option {
+    background: #171827;
+}
+
+.form-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.contact-submit {
+    border: none;
+    padding: 15px 12px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 13px;
+}
+
+.contact-submit:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+.whatsapp-button {
+    background: #16864c;
+}
+
+.email-button {
+    background: linear-gradient(
+        135deg,
+        #7250d5,
+        #9b68ef
     );
 }
 
-.contact-section p {
+.form-note {
     color: var(--muted);
+    font-size: 11px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.form-status {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    background: rgba(22,134,76,.12);
+    border: 1px solid rgba(22,134,76,.4);
+    border-radius: 8px;
+    color: #8ee2ae;
+    font-size: 13px;
 }
 
 /* FOOTER */
@@ -450,7 +608,7 @@ footer {
     font-size: 13px;
 }
 
-/* SCROLL ANIMATION */
+/* SCROLL REVEAL */
 
 .reveal {
     opacity: 0;
@@ -470,13 +628,12 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .gallery-item img {
-        height: 220px;
+    .contact-layout {
+        grid-template-columns: 1fr;
     }
 }
 
 @media(max-width: 600px) {
-
     .container {
         width: 90%;
     }
@@ -495,11 +652,11 @@ footer {
     .nav-links {
         width: 100%;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
     }
 
     .nav-links a {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .hero-content {
@@ -531,6 +688,14 @@ footer {
         padding: 9px 15px;
     }
 
+    .contact-form {
+        padding: 23px 18px;
+    }
+
+    .form-buttons {
+        grid-template-columns: 1fr;
+    }
+
     .lightbox {
         padding: 15px;
     }
@@ -553,7 +718,6 @@ footer {
         top: 8px;
     }
 }
-
 </style>
 </head>
 
@@ -573,6 +737,7 @@ footer {
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#projects">Portfolio</a>
+            <a href="#contact">Contact</a>
         </nav>
 
     </div>
@@ -676,122 +841,78 @@ footer {
 <section class="portfolio-section" id="projects">
     <div class="container reveal">
 
-        <div class="section-label">
-            OUR CREATIVE WORK
-        </div>
+        <div class="section-label">OUR CREATIVE WORK</div>
 
-        <h2 class="section-title">
-            Selected Projects
-        </h2>
+        <h2 class="section-title">Selected Projects</h2>
 
         <p class="portfolio-description">
-            Jelajahi berbagai karya kreatif
-            berdasarkan kategori pilihan.
+            Jelajahi berbagai karya kreatif berdasarkan kategori pilihan.
         </p>
 
-        <!-- FILTER BUTTONS -->
+        <div class="filter-buttons">
 
-        <div class="filter-buttons" role="group" aria-label="Filter portfolio">
-
-            <button class="filter-btn active"
-                    data-filter="all"
-                    aria-pressed="true">
+            <button class="filter-btn active" data-filter="all">
                 All
             </button>
 
-            <button class="filter-btn"
-                    data-filter="design"
-                    aria-pressed="false">
+            <button class="filter-btn" data-filter="design">
                 Design
             </button>
 
-            <button class="filter-btn"
-                    data-filter="motion"
-                    aria-pressed="false">
+            <button class="filter-btn" data-filter="motion">
                 Motion
             </button>
 
-            <button class="filter-btn"
-                    data-filter="media"
-                    aria-pressed="false">
+            <button class="filter-btn" data-filter="media">
                 Media
             </button>
 
-            <button class="filter-btn"
-                    data-filter="products"
-                    aria-pressed="false">
+            <button class="filter-btn" data-filter="products">
                 Products
             </button>
 
         </div>
 
-        <!-- GALLERY -->
-
         <div class="gallery">
 
             <div class="gallery-item" data-category="design">
-
-                <img src="1.png"
-                     alt="Karya desain pertama"
-                     loading="lazy">
-
+                <img src="1.png" alt="Karya desain pertama" loading="lazy">
                 <div class="gallery-info">
                     <span>DESIGN</span>
                     <h3>Creative Design 01</h3>
                 </div>
-
             </div>
 
             <div class="gallery-item" data-category="design">
-
-                <img src="10.png"
-                     alt="Karya desain kedua"
-                     loading="lazy">
-
+                <img src="10.png" alt="Karya desain kedua" loading="lazy">
                 <div class="gallery-info">
                     <span>DESIGN</span>
                     <h3>Creative Design 02</h3>
                 </div>
-
             </div>
 
             <div class="gallery-item" data-category="media">
-
-                <img src="13.png"
-                     alt="Karya desain ketiga"
-                     loading="lazy">
-
+                <img src="13.png" alt="Karya desain ketiga" loading="lazy">
                 <div class="gallery-info">
                     <span>MEDIA</span>
                     <h3>Creative Design 03</h3>
                 </div>
-
             </div>
 
             <div class="gallery-item" data-category="products">
-
-                <img src="17.png"
-                     alt="Karya desain keempat"
-                     loading="lazy">
-
+                <img src="17.png" alt="Karya desain keempat" loading="lazy">
                 <div class="gallery-info">
                     <span>PRODUCTS</span>
                     <h3>Creative Design 04</h3>
                 </div>
-
             </div>
 
             <div class="gallery-item" data-category="motion">
-
-                <img src="7%20(1).png"
-                     alt="Karya desain kelima"
-                     loading="lazy">
-
+                <img src="7%20(1).png" alt="Karya desain kelima" loading="lazy">
                 <div class="gallery-info">
                     <span>MOTION</span>
                     <h3>Creative Design 05</h3>
                 </div>
-
             </div>
 
         </div>
@@ -801,42 +922,170 @@ footer {
 
 <!-- CONTACT -->
 
-<section class="contact-section">
+<section class="contact-section" id="contact">
+
     <div class="container reveal">
 
-        <div class="section-label">LET'S CONNECT</div>
+        <div class="contact-heading">
 
-        <h2 class="section-title">
-            Punya Ide Kreatif?
-        </h2>
+            <div class="section-label">LET'S WORK TOGETHER</div>
 
-        <p>
-            Mari wujudkan ide menjadi karya digital.
-        </p>
+            <h2 class="section-title">
+                Let's Create Something Amazing.
+            </h2>
 
-        <a href="#home" class="button">
-            Kembali ke Atas ↑
-        </a>
+            <p>
+                Punya ide, proyek, atau membutuhkan layanan
+                kreatif? Ceritakan kebutuhanmu kepada kami.
+                Mari wujudkan ide menjadi karya visual.
+            </p>
+
+        </div>
+
+        <div class="contact-layout">
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">💬</div>
+                    <div>
+                        <h3>WhatsApp</h3>
+                        <p>Hubungi kami secara langsung.</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>Kirim pertanyaan dan penawaran proyek.</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">🎨</div>
+                    <div>
+                        <h3>Creative Studio</h3>
+                        <p>Graphic Design, Motion, Media & Digital Products.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONTACT FORM -->
+
+            <form class="contact-form" id="contactForm">
+
+                <h3>Send Us a Message</h3>
+
+                <p class="form-description">
+                    Lengkapi formulir berikut untuk memulai percakapan.
+                </p>
+
+                <div class="form-group">
+                    <label for="name">Nama Lengkap *</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Masukkan nama kamu"
+                        maxlength="100"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Alamat Email *</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="nama@email.com"
+                        maxlength="150"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Jenis Layanan *</label>
+
+                    <select id="subject" name="subject" required>
+
+                        <option value="">Pilih kebutuhan kamu</option>
+
+                        <option value="Graphic Design">Graphic Design</option>
+
+                        <option value="Motion & Animation">Motion & Animation</option>
+
+                        <option value="Digital Content">Digital Content</option>
+
+                        <option value="Digital Products">Digital Products</option>
+
+                        <option value="Other Project">Other Project</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Deskripsi Proyek *</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Ceritakan ide atau kebutuhan proyek kamu..."
+                        maxlength="3000"
+                        required></textarea>
+                </div>
+
+                <div class="form-buttons">
+
+                    <button
+                        type="button"
+                        class="contact-submit whatsapp-button"
+                        id="sendWhatsApp">
+                        💬 Send via WhatsApp
+                    </button>
+
+                    <button
+                        type="button"
+                        class="contact-submit email-button"
+                        id="sendEmail">
+                        ✉️ Send via Email
+                    </button>
+
+                </div>
+
+                <div class="form-status" id="formStatus"
+                     role="status" aria-live="polite"></div>
+
+                <p class="form-note">
+                    Dengan memilih tombol kirim, data formulir
+                    akan disiapkan untuk aplikasi WhatsApp atau
+                    email kamu. Pesan belum terkirim sampai kamu
+                    menekan tombol kirim pada aplikasi tersebut.
+                </p>
+
+            </form>
+
+        </div>
 
     </div>
+
 </section>
+
+</main>
 
 <!-- LIGHTBOX -->
 
-<div class="lightbox" id="lightbox"
-     role="dialog"
-     aria-modal="true"
-     aria-label="Image preview">
+<div class="lightbox" id="lightbox">
 
-    <button class="lightbox-close"
-            id="lightboxClose"
-            aria-label="Tutup">
+    <button class="lightbox-close" id="lightboxClose">
         &times;
     </button>
 
-    <button class="lightbox-nav prev"
-            id="lightboxPrev"
-            aria-label="Gambar sebelumnya">
+    <button class="lightbox-nav prev" id="lightboxPrev">
         &#10094;
     </button>
 
@@ -845,15 +1094,11 @@ footer {
         <p id="lightboxCaption"></p>
     </div>
 
-    <button class="lightbox-nav next"
-            id="lightboxNext"
-            aria-label="Gambar berikutnya">
+    <button class="lightbox-nav next" id="lightboxNext">
         &#10095;
     </button>
 
 </div>
-
-</main>
 
 <!-- FOOTER -->
 
@@ -863,77 +1108,72 @@ footer {
     </div>
 </footer>
 
-<!-- JAVASCRIPT -->
-
 <script>
 
-/* =========================
+/* =================================
+   CONTACT CONFIGURATION
+================================= */
+
+// GANTI DENGAN NOMOR WHATSAPP KAMU
+// Gunakan kode negara 62, tanpa tanda + atau spasi.
+// Contoh: 6281234567890
+
+const WHATSAPP_NUMBER = "6281234567890";
+
+// GANTI DENGAN EMAIL KAMU
+
+const BUSINESS_EMAIL = "emailkamu@example.com";
+
+
+/* =================================
    PORTFOLIO FILTER
-========================= */
+================================= */
 
-const filterButtons = document.querySelectorAll(".filter-btn");
-const galleryItems = document.querySelectorAll(".gallery-item");
+const filterButtons =
+    document.querySelectorAll(".filter-btn");
 
-let currentFilter = "all";
-
-function filterGallery(category) {
-
-    currentFilter = category;
-
-    filterButtons.forEach(button => {
-
-        const active =
-            button.dataset.filter === category;
-
-        button.classList.toggle("active", active);
-
-        button.setAttribute(
-            "aria-pressed",
-            String(active)
-        );
-
-    });
-
-    galleryItems.forEach(item => {
-
-        const matches =
-            category === "all" ||
-            item.dataset.category === category;
-
-        item.hidden = !matches;
-
-        if (matches) {
-
-            item.style.animation = "none";
-
-            void item.offsetWidth;
-
-            item.style.animation = "cardAppear .4s ease";
-
-        }
-
-    });
-
-}
-
-/* FILTER CLICK */
+const galleryItems =
+    document.querySelectorAll(".gallery-item");
 
 filterButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-        filterGallery(button.dataset.filter);
+        const category = button.dataset.filter;
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        galleryItems.forEach(item => {
+
+            const matches =
+                category === "all" ||
+                item.dataset.category === category;
+
+            item.hidden = !matches;
+
+            if (matches) {
+                item.style.animation = "none";
+                void item.offsetWidth;
+                item.style.animation = "cardAppear .4s ease";
+            }
+
+        });
 
     });
 
 });
 
 
-/* =========================
+/* =================================
    IMAGE LIGHTBOX
-========================= */
+================================= */
 
-const lightbox = document.getElementById("lightbox");
+const lightbox =
+    document.getElementById("lightbox");
 
 const lightboxImage =
     document.getElementById("lightboxImage");
@@ -951,7 +1191,6 @@ const nextButton =
     document.getElementById("lightboxNext");
 
 let currentImage = 0;
-
 let visibleImages = [];
 
 function updateVisibleImages() {
@@ -966,7 +1205,7 @@ function showImage(index) {
 
     updateVisibleImages();
 
-    if (visibleImages.length === 0) return;
+    if (!visibleImages.length) return;
 
     currentImage =
         (index + visibleImages.length) %
@@ -998,20 +1237,6 @@ function closeLightbox() {
 
 }
 
-function nextImage() {
-
-    showImage(currentImage + 1);
-
-}
-
-function prevImage() {
-
-    showImage(currentImage - 1);
-
-}
-
-/* IMAGE CLICK */
-
 galleryItems.forEach(item => {
 
     const image = item.querySelector("img");
@@ -1030,24 +1255,15 @@ galleryItems.forEach(item => {
 
 });
 
-/* BUTTON EVENTS */
+closeButton.addEventListener("click", closeLightbox);
 
-closeButton.addEventListener(
-    "click",
-    closeLightbox
-);
+nextButton.addEventListener("click", () => {
+    showImage(currentImage + 1);
+});
 
-nextButton.addEventListener(
-    "click",
-    nextImage
-);
-
-prevButton.addEventListener(
-    "click",
-    prevImage
-);
-
-/* CLICK OUTSIDE */
+prevButton.addEventListener("click", () => {
+    showImage(currentImage - 1);
+});
 
 lightbox.addEventListener("click", event => {
 
@@ -1056,8 +1272,6 @@ lightbox.addEventListener("click", event => {
     }
 
 });
-
-/* KEYBOARD */
 
 document.addEventListener("keydown", event => {
 
@@ -1068,16 +1282,182 @@ document.addEventListener("keydown", event => {
     }
 
     if (event.key === "ArrowRight") {
-        nextImage();
+        showImage(currentImage + 1);
     }
 
     if (event.key === "ArrowLeft") {
-        prevImage();
+        showImage(currentImage - 1);
     }
 
 });
 
-/* SCROLL REVEAL */
+
+/* =================================
+   CONTACT FORM
+================================= */
+
+const contactForm =
+    document.getElementById("contactForm");
+
+const sendWhatsApp =
+    document.getElementById("sendWhatsApp");
+
+const sendEmail =
+    document.getElementById("sendEmail");
+
+const formStatus =
+    document.getElementById("formStatus");
+
+
+/* VALIDATE AND COLLECT FORM DATA */
+
+function getFormData() {
+
+    if (!contactForm.reportValidity()) {
+        return null;
+    }
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const subject =
+        document.getElementById("subject").value;
+
+    const message =
+        document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+        return null;
+    }
+
+    return {
+        name,
+        email,
+        subject,
+        message
+    };
+
+}
+
+
+/* CREATE MESSAGE */
+
+function createMessage(data) {
+
+    return `HALO ARACREATIVE!
+
+Saya ingin menghubungi ARACREATIVE.
+
+DETAIL PELANGGAN
+
+Nama: ${data.name}
+Email: ${data.email}
+
+JENIS LAYANAN
+
+${data.subject}
+
+DESKRIPSI PROYEK
+
+${data.message}
+
+Terima kasih.
+Pesan dikirim melalui website ARACREATIVE.`;
+
+}
+
+
+/* SEND THROUGH WHATSAPP */
+
+sendWhatsApp.addEventListener("click", () => {
+
+    const data = getFormData();
+
+    if (!data) return;
+
+    if (
+        WHATSAPP_NUMBER === "628115990654" ||
+        !/^62[0-9]{8,15}$/.test(WHATSAPP_NUMBER)
+    ) {
+
+        formStatus.style.display = "block";
+
+        formStatus.textContent =
+            "Silakan atur nomor WhatsApp bisnis terlebih dahulu.";
+
+        return;
+
+    }
+
+    const message = createMessage(data);
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    formStatus.style.display = "block";
+
+    formStatus.textContent =
+        "Membuka WhatsApp. Periksa kembali pesan sebelum mengirim.";
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+});
+
+
+/* SEND THROUGH EMAIL */
+
+sendEmail.addEventListener("click", () => {
+
+    const data = getFormData();
+
+    if (!data) return;
+
+    if (
+        BUSINESS_EMAIL === "fendy.evendy96@gmail.com" ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BUSINESS_EMAIL)
+    ) {
+
+        formStatus.style.display = "block";
+
+        formStatus.textContent =
+            "Silakan atur alamat email bisnis terlebih dahulu.";
+
+        return;
+
+    }
+
+    const subject =
+        encodeURIComponent(
+            "Permintaan Layanan - " + data.subject
+        );
+
+    const body =
+        encodeURIComponent(createMessage(data));
+
+    const mailto =
+        "mailto:" + BUSINESS_EMAIL +
+        "?subject=" + subject +
+        "&body=" + body;
+
+    formStatus.style.display = "block";
+
+    formStatus.textContent =
+        "Membuka aplikasi email. Periksa kembali pesan sebelum mengirim.";
+
+    window.location.href = mailto;
+
+});
+
+
+/* =================================
+   SCROLL REVEAL
+================================= */
 
 const revealElements =
     document.querySelectorAll(".reveal");
