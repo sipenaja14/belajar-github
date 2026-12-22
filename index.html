@@ -5,458 +5,449 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b14">
-<meta name="description" content="ARACREATIVE - Digital Creative Studio. Graphic Design, Motion Animation, Digital Content, dan Digital Products.">
+<meta name="description" content="ARACREATIVE - Digital Creative Studio. Graphic Design, Motion Animation, Digital Content dan Digital Products.">
 <title>ARACREATIVE | Digital Creative Studio</title>
 
 <style>
 :root {
-  --bg: #0b0b14;
-  --card: #191927;
-  --purple: #9560f5;
-  --purple-light: #b69aff;
-  --text: #f8f8fc;
-  --muted: #a5a5b5;
-  --border: rgba(255,255,255,.09);
+  --bg:#0b0b14;
+  --card:#191927;
+  --purple:#9560f5;
+  --light:#b69aff;
+  --text:#f8f8fc;
+  --muted:#a5a5b5;
+  --border:rgba(255,255,255,.09);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {scroll-behavior:smooth}
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+  color:inherit;
+  text-decoration:none;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
+button {font:inherit;cursor:pointer}
 
 .container {
-  width: min(1160px, 90%);
-  margin: auto;
+  width:min(1160px,90%);
+  margin:auto;
 }
 
 /* NAVIGATION */
 
 header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(11,11,20,.94);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(11,11,20,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
 }
 
 .navbar {
-  height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
-.logo span { color: var(--purple-light); }
+.logo span {color:var(--light)}
 
 .nav-links {
-  display: flex;
-  gap: 28px;
-  font-size: 14px;
+  display:flex;
+  gap:25px;
+  font-size:14px;
 }
 
 .nav-links a {
-  color: #ddd;
-  transition: .3s;
+  color:#ddd;
+  transition:.3s;
 }
 
-.nav-links a:hover { color: var(--purple-light); }
+.nav-links a:hover {color:var(--light)}
 
 /* HERO */
 
 .hero {
-  min-height: 490px;
-  display: flex;
-  align-items: center;
+  min-height:490px;
+  display:flex;
+  align-items:center;
   background:
-    radial-gradient(ellipse at 80% 25%, #442477 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 25%,#442477 0%,transparent 40%),
     var(--bg);
 }
 
 .hero-content {
-  max-width: 800px;
-  padding: 85px 0;
+  max-width:800px;
+  padding:85px 0;
 }
 
 .eyebrow {
-  color: var(--purple-light);
-  font-size: 13px;
-  letter-spacing: 4px;
-  margin-bottom: 22px;
+  color:var(--light);
+  font-size:13px;
+  letter-spacing:4px;
+  margin-bottom:22px;
 }
 
 .hero h1 {
-  font-size: clamp(42px, 7vw, 78px);
-  line-height: 1.1;
-  margin-bottom: 25px;
+  font-size:clamp(42px,7vw,78px);
+  line-height:1.1;
+  margin-bottom:25px;
 }
 
-.gradient { color: var(--purple-light); }
+.gradient {color:var(--light)}
 
 .hero p {
-  color: var(--muted);
-  max-width: 600px;
-  font-size: 16px;
+  color:var(--muted);
+  max-width:600px;
 }
 
 .primary-btn {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 14px 25px;
-  border-radius: 10px;
-  background: linear-gradient(120deg,#8050e8,#a05cf0);
-  color: white;
-  font-weight: bold;
-  border: 0;
-  transition: .3s;
+  display:inline-block;
+  margin-top:25px;
+  padding:14px 25px;
+  border-radius:10px;
+  background:linear-gradient(120deg,#8050e8,#a05cf0);
+  color:white;
+  font-weight:bold;
+  border:0;
+  transition:.3s;
 }
 
 .primary-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 30px #8750ed44;
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px #8750ed44;
 }
 
-/* SECTIONS */
+/* SECTION */
 
-section { padding: 75px 0; }
+section {padding:75px 0}
 
 .section-label {
-  color: var(--purple-light);
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
+  color:var(--light);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:12px;
 }
 
 .section-title {
-  font-size: 34px;
-  margin-bottom: 35px;
+  font-size:34px;
+  margin-bottom:35px;
 }
 
 /* SERVICES */
 
 .services {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 20px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
 }
 
 .service-card {
-  background: linear-gradient(135deg,#211e34,#1b1b2b);
-  border: 1px solid var(--border);
-  padding: 30px;
-  border-radius: 16px;
-  transition: .3s;
+  background:linear-gradient(135deg,#211e34,#1b1b2b);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:16px;
+  transition:.3s;
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--purple);
+  transform:translateY(-5px);
+  border-color:var(--purple);
 }
 
 .service-number {
-  color: var(--purple-light);
-  font-size: 13px;
-  margin-bottom: 28px;
+  color:var(--light);
+  font-size:13px;
+  margin-bottom:28px;
 }
 
 .service-card h3 {
-  font-size: 23px;
-  margin-bottom: 8px;
+  font-size:23px;
+  margin-bottom:8px;
 }
 
 .service-card p {
-  color: var(--muted);
-  font-size: 14px;
+  color:var(--muted);
+  font-size:14px;
 }
 
 /* PORTFOLIO */
 
-.portfolio { background: #0e0e18; }
+.portfolio {background:#0e0e18}
 
 .filters {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 35px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:35px;
 }
 
 .filter-btn {
-  background: #191927;
-  border: 1px solid var(--border);
-  color: #ccc;
-  padding: 10px 21px;
-  border-radius: 30px;
-  transition: .3s;
+  background:#191927;
+  border:1px solid var(--border);
+  color:#ccc;
+  padding:10px 21px;
+  border-radius:30px;
+  transition:.3s;
 }
 
 .filter-btn:hover,
 .filter-btn.active {
-  background: var(--purple);
-  color: white;
-  border-color: var(--purple);
+  background:var(--purple);
+  color:white;
+  border-color:var(--purple);
 }
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
 }
 
 .gallery-item {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: .3s;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.3s;
 }
 
 .gallery-item:hover {
-  transform: translateY(-6px);
-  border-color: var(--purple-light);
-  box-shadow: 0 12px 35px #0005;
+  transform:translateY(-6px);
+  border-color:var(--light);
+  box-shadow:0 12px 35px #0005;
 }
 
 .gallery-item img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  display: block;
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  display:block;
 }
 
-.gallery-info { padding: 17px; }
+.gallery-info {padding:17px}
 
 .gallery-category {
-  color: var(--purple-light);
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
+  color:var(--light);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:8px;
 }
 
-.gallery-info h3 { font-size: 16px; }
+.gallery-info h3 {font-size:16px}
 
 .view-project {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--purple-light);
-  font-size: 13px;
+  display:inline-block;
+  margin-top:10px;
+  color:var(--light);
+  font-size:13px;
 }
 
-/* PROJECT DETAIL */
+/* PROJECT MODAL */
 
 .modal {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(0,0,0,.88);
-  backdrop-filter: blur(12px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  overflow-y: auto;
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(0,0,0,.88);
+  backdrop-filter:blur(12px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  overflow-y:auto;
 }
 
-.modal.show { display: flex; }
+.modal.show {display:flex}
 
 .modal-content {
-  position: relative;
-  width: min(900px,100%);
-  max-height: 90vh;
-  overflow-y: auto;
-  background: #191927;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 35px;
-  animation: appear .3s ease;
+  position:relative;
+  width:min(900px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  background:#191927;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:35px;
+  animation:appear .3s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {opacity:0;transform:translateY(20px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 .close-modal {
-  position: absolute;
-  top: 15px;
-  right: 18px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #29293a;
-  color: white;
-  border: 1px solid var(--border);
-  font-size: 22px;
+  position:absolute;
+  top:15px;
+  right:18px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#29293a;
+  color:white;
+  border:1px solid var(--border);
+  font-size:22px;
 }
 
-.close-modal:hover { background: var(--purple); }
+.close-modal:hover {background:var(--purple)}
 
 .detail-category {
-  color: var(--purple-light);
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
+  color:var(--light);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:15px;
 }
 
 .modal-content h2 {
-  font-size: clamp(30px,5vw,42px);
-  margin-bottom: 20px;
-  padding-right: 30px;
+  font-size:clamp(30px,5vw,42px);
+  margin-bottom:20px;
+  padding-right:30px;
 }
 
 .detail-image {
-  width: 100%;
-  max-height: 400px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 25px;
+  width:100%;
+  max-height:400px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:25px;
 }
 
 .detail-description {
-  color: var(--muted);
-  margin-bottom: 28px;
+  color:var(--muted);
+  margin-bottom:28px;
 }
 
 .detail-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 25px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 25px 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:25px 0;
 }
 
 .detail-label {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 7px;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:7px;
 }
 
-.detail-value { font-weight: bold; }
+.detail-value {font-weight:bold}
 
 .detail-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
 }
 
 .secondary-btn {
-  padding: 13px 20px;
-  border-radius: 9px;
-  border: 0;
-  background: #29293a;
-  color: white;
-  font-weight: bold;
+  padding:13px 20px;
+  border-radius:9px;
+  border:0;
+  background:#29293a;
+  color:white;
+  font-weight:bold;
 }
-
-.secondary-btn:hover { background: #38384d; }
 
 /* ABOUT */
 
 .about-content {
-  max-width: 750px;
-  color: var(--muted);
+  max-width:750px;
+  color:var(--muted);
 }
 
 /* CONTACT */
 
 .contact-box {
-  background: linear-gradient(130deg,#211e34,#171725);
-  border: 1px solid var(--border);
-  padding: 35px;
-  border-radius: 16px;
-  max-width: 750px;
+  background:linear-gradient(130deg,#211e34,#171725);
+  border:1px solid var(--border);
+  padding:35px;
+  border-radius:16px;
+  max-width:750px;
 }
 
 .contact-box p {
-  color: var(--muted);
-  margin: 12px 0 20px;
+  color:var(--muted);
+  margin:12px 0 20px;
 }
 
 .contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
 }
 
 .contact-links a {
-  display: inline-block;
-  padding: 13px 20px;
-  border-radius: 9px;
-  font-weight: bold;
-  background: #168b58;
-  transition: .3s;
+  display:inline-block;
+  padding:13px 20px;
+  border-radius:9px;
+  font-weight:bold;
+  background:#168b58;
+  transition:.3s;
 }
 
-.contact-links a:hover { opacity: .85; }
+.contact-links a:hover {opacity:.85}
 
-.contact-links a.email { background: var(--purple); }
+.contact-links a.email {background:var(--purple)}
 
 /* FOOTER */
 
 footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 0;
-  color: var(--muted);
-  text-align: center;
-  font-size: 13px;
+  border-top:1px solid var(--border);
+  padding:28px 0;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
 }
 
 /* RESPONSIVE */
 
 @media(max-width:850px) {
-  .gallery { grid-template-columns: repeat(2,1fr); }
+  .gallery {grid-template-columns:repeat(2,1fr)}
 }
 
 @media(max-width:600px) {
-  .nav-links { gap: 12px; font-size: 11px; }
-  .logo { font-size: 18px; }
-  .hero { min-height: 420px; }
-  .services, .gallery, .detail-grid {
-    grid-template-columns: 1fr;
-  }
-  .gallery-item img { height: 220px; }
-  .modal-content { padding: 25px 18px; }
-  .section-title { font-size: 28px; }
+  .nav-links {gap:12px;font-size:11px}
+  .logo {font-size:18px}
+  .hero {min-height:420px}
+  .services,
+  .gallery,
+  .detail-grid {grid-template-columns:1fr}
+  .gallery-item img {height:220px}
+  .modal-content {padding:25px 18px}
+  .section-title {font-size:28px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-
 <header>
   <div class="container navbar">
     <a href="#home" class="logo">ARA<span>CREATIVE.</span></a>
-
     <nav class="nav-links">
       <a href="#home">Home</a>
       <a href="#about">About</a>
@@ -471,17 +462,14 @@ footer {
 <section class="hero" id="home">
   <div class="container hero-content">
     <div class="eyebrow">DIGITAL CREATIVE STUDIO</div>
-
     <h1>
       Turning Ideas Into
       <span class="gradient">Visual Experiences.</span>
     </h1>
-
     <p>
       Selamat datang di ARACREATIVE. Ruang kreatif untuk desain visual,
       animasi digital, dan karya kreatif lainnya.
     </p>
-
     <a href="#projects" class="primary-btn">Jelajahi Karya →</a>
   </div>
 </section>
@@ -494,7 +482,6 @@ footer {
     <h2 class="section-title">Creative Services</h2>
 
     <div class="services">
-
       <div class="service-card">
         <div class="service-number">01 / DESIGN</div>
         <h3>Graphic Design</h3>
@@ -518,7 +505,6 @@ footer {
         <h3>Digital Products</h3>
         <p>Template, aset kreatif, dan produk digital.</p>
       </div>
-
     </div>
   </div>
 </section>
@@ -527,7 +513,6 @@ footer {
 
 <section class="portfolio" id="projects">
   <div class="container">
-
     <div class="section-label">OUR CREATIVE WORK</div>
     <h2 class="section-title">Selected Projects</h2>
 
@@ -540,7 +525,6 @@ footer {
     </div>
 
     <div class="gallery" id="gallery"></div>
-
   </div>
 </section>
 
@@ -550,7 +534,6 @@ footer {
   <div class="container">
     <div class="section-label">ABOUT OUR STUDIO</div>
     <h2 class="section-title">About ARACREATIVE</h2>
-
     <div class="about-content">
       <p>
         ARACREATIVE adalah studio kreatif digital yang berfokus pada
@@ -571,7 +554,6 @@ footer {
 
     <div class="contact-box">
       <h3>Have a creative idea?</h3>
-
       <p>
         Ceritakan kebutuhan proyek kamu. Mari kita wujudkan
         ide kreatif menjadi karya visual.
@@ -581,7 +563,6 @@ footer {
         <a id="waLink" href="#" target="_blank" rel="noopener">
           WhatsApp →
         </a>
-
         <a id="emailLink" class="email" href="#">
           Email →
         </a>
@@ -590,10 +571,15 @@ footer {
   </div>
 </section>
 
-<!-- PROJECT DETAIL MODAL -->
+<footer>
+  <div class="container">
+    © 2026 ARACREATIVE. All Rights Reserved.
+  </div>
+</footer>
+
+<!-- DETAIL MODAL -->
 
 <div class="modal" id="projectModal" aria-hidden="true">
-
   <div class="modal-content" role="dialog"
        aria-modal="true" aria-labelledby="detailTitle">
 
@@ -601,47 +587,36 @@ footer {
             aria-label="Tutup">&times;</button>
 
     <div class="detail-category" id="detailCategory"></div>
-
     <h2 id="detailTitle"></h2>
-
     <img id="detailImage" class="detail-image" src="" alt="">
-
     <p class="detail-description" id="detailDescription"></p>
 
     <div class="detail-grid">
-
       <div>
         <div class="detail-label">PROJECT CATEGORY</div>
         <div class="detail-value" id="detailProjectCategory"></div>
       </div>
-
       <div>
         <div class="detail-label">TOOLS & SOFTWARE</div>
         <div class="detail-value" id="detailTools"></div>
       </div>
-
       <div>
         <div class="detail-label">PROJECT TYPE</div>
         <div class="detail-value" id="detailType"></div>
       </div>
-
       <div>
         <div class="detail-label">STUDIO</div>
         <div class="detail-value">ARACREATIVE</div>
       </div>
-
     </div>
 
     <div class="detail-actions">
-
       <button class="secondary-btn" id="backButton">
         ← Kembali ke Portfolio
       </button>
-
       <a href="#contact" class="primary-btn" id="discussButton">
         Diskusikan Proyek →
       </a>
-
     </div>
   </div>
 </div>
@@ -653,270 +628,229 @@ footer {
 // ===================================
 
 const projects = [
-
   {
-    id: 1,
-    title: "Creative Design 01",
-    image: "1.png",
-    category: "design",
-    description:
-      "Karya kreatif pertama ARACREATIVE. Proyek ini menampilkan eksplorasi visual, komposisi, warna, dan konsep desain untuk menghasilkan tampilan yang menarik dan komunikatif.",
-    type: "Graphic Design",
-    tools: "Adobe Photoshop, Illustrator"
+    id:1,
+    title:"Creative Design 01",
+    image:"1.png",
+    category:"design",
+    description:"Karya kreatif ARACREATIVE yang menampilkan eksplorasi visual, komposisi, warna, dan konsep desain untuk menghasilkan tampilan menarik dan komunikatif.",
+    type:"Graphic Design",
+    tools:"Adobe Photoshop, Illustrator"
   },
-
   {
-    id: 2,
-    title: "Creative Design 02",
-    image: "10.png",
-    category: "design",
-    description:
-      "Eksplorasi konsep visual dan kreativitas melalui perpaduan komposisi, warna, dan elemen desain yang harmonis.",
-    type: "Visual Design",
-    tools: "Adobe Photoshop, Illustrator"
+    id:2,
+    title:"Creative Design 02",
+    image:"10.png",
+    category:"design",
+    description:"Eksplorasi konsep visual dan kreativitas melalui perpaduan komposisi, warna, dan elemen desain yang harmonis.",
+    type:"Visual Design",
+    tools:"Adobe Photoshop, Illustrator"
   },
-
   {
-    id: 3,
-    title: "Creative Design 03",
-    image: "13.png",
-    category: "media",
-    description:
-      "Pengembangan konsep visual digital dengan pendekatan modern dan profesional untuk kebutuhan komunikasi kreatif.",
-    type: "Digital Content",
-    tools: "Adobe Photoshop, Canva"
+    id:3,
+    title:"Creative Design 03",
+    image:"13.png",
+    category:"media",
+    description:"Pengembangan konsep visual digital dengan pendekatan modern dan profesional untuk kebutuhan komunikasi kreatif.",
+    type:"Digital Content",
+    tools:"Adobe Photoshop, Canva"
   },
-
   {
-    id: 4,
-    title: "Creative Design 04",
-    image: "17.png",
-    category: "motion",
-    description:
-      "Eksplorasi visual kreatif untuk pengembangan animasi, storytelling, dan pengalaman visual digital.",
-    type: "Motion & Animation",
-    tools: "After Effects, Photoshop"
+    id:4,
+    title:"Creative Design 04",
+    image:"17.png",
+    category:"motion",
+    description:"Eksplorasi visual kreatif untuk pengembangan animasi, storytelling, dan pengalaman visual digital.",
+    type:"Motion & Animation",
+    tools:"After Effects, Photoshop"
   },
-
   {
-    id: 5,
-    title: "Creative Design 05",
-    image: "7%20(1).png",
-    category: "products",
-    description:
-      "Konsep karya digital yang dikembangkan sebagai aset kreatif dan produk digital dengan pendekatan visual modern.",
-    type: "Digital Products",
-    tools: "Adobe Photoshop, Illustrator"
+    id:5,
+    title:"Creative Design 05",
+    image:"7%20(1).png",
+    category:"products",
+    description:"Konsep karya digital yang dikembangkan sebagai aset kreatif dan produk digital dengan pendekatan visual modern.",
+    type:"Digital Products",
+    tools:"Adobe Photoshop, Illustrator"
   }
-
 ];
 
-
 // ===================================
-// 2. MENAMPILKAN KARTU PORTFOLIO
+// 2. RENDER PORTFOLIO
 // ===================================
 
 const gallery = document.getElementById("gallery");
 
-function renderProjects(filter = "all") {
+function renderProjects(filter="all") {
+  gallery.innerHTML="";
 
-  gallery.innerHTML = "";
+  const filtered = projects.filter(project =>
+    filter==="all" || project.category===filter
+  );
 
-  const filteredProjects = projects.filter(project => {
-    return filter === "all" || project.category === filter;
-  });
+  filtered.forEach(project => {
+    const card=document.createElement("article");
 
-  filteredProjects.forEach(project => {
+    card.className="gallery-item";
+    card.tabIndex=0;
+    card.setAttribute("role","button");
+    card.setAttribute("aria-label","Lihat "+project.title);
 
-    const card = document.createElement("article");
-
-    card.className = "gallery-item";
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", "Lihat " + project.title);
-
-    card.innerHTML = `
+    card.innerHTML=`
       <img src="${project.image}"
            alt="${project.title}"
            loading="lazy">
-
       <div class="gallery-info">
-
         <div class="gallery-category">
           ${project.category.toUpperCase()}
         </div>
-
         <h3>${project.title}</h3>
-
         <span class="view-project">Lihat Detail →</span>
-
       </div>
     `;
 
-    card.addEventListener("click", () => {
-      openProject(project.id);
-    });
+    card.addEventListener("click",()=>openProject(project.id));
 
-    card.addEventListener("keydown", event => {
-
-      if (event.key === "Enter" || event.key === " ") {
+    card.addEventListener("keydown",event=>{
+      if(event.key==="Enter" || event.key===" ") {
         event.preventDefault();
         openProject(project.id);
       }
-
     });
 
     gallery.appendChild(card);
-
   });
 
-  if (filteredProjects.length === 0) {
-    gallery.textContent =
-      "Belum ada proyek dalam kategori ini.";
+  if(filtered.length===0) {
+    gallery.textContent="Belum ada proyek dalam kategori ini.";
   }
-
 }
-
 
 // ===================================
 // 3. FILTER KATEGORI
 // ===================================
 
-const filterButtons =
-  document.querySelectorAll(".filter-btn");
-
-filterButtons.forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    filterButtons.forEach(item => {
+document.querySelectorAll(".filter-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".filter-btn").forEach(item=>{
       item.classList.remove("active");
     });
 
     button.classList.add("active");
-
     renderProjects(button.dataset.filter);
-
   });
-
 });
-
 
 // ===================================
 // 4. DETAIL PROYEK DINAMIS
 // ===================================
 
-const modal =
-  document.getElementById("projectModal");
+const modal=document.getElementById("projectModal");
 
 function openProject(id) {
+  const project=projects.find(item=>item.id===id);
+  if(!project) return;
 
-  const project =
-    projects.find(item => item.id === id);
-
-  if (!project) return;
-
-  document.getElementById("detailCategory").textContent =
+  document.getElementById("detailCategory").textContent=
     project.category.toUpperCase();
 
-  document.getElementById("detailTitle").textContent =
+  document.getElementById("detailTitle").textContent=
     project.title;
 
-  document.getElementById("detailImage").src =
+  document.getElementById("detailImage").src=
     project.image;
 
-  document.getElementById("detailImage").alt =
+  document.getElementById("detailImage").alt=
     project.title;
 
-  document.getElementById("detailDescription").textContent =
+  document.getElementById("detailDescription").textContent=
     project.description;
 
-  document.getElementById("detailProjectCategory").textContent =
+  document.getElementById("detailProjectCategory").textContent=
     project.category.toUpperCase();
 
-  document.getElementById("detailTools").textContent =
+  document.getElementById("detailTools").textContent=
     project.tools;
 
-  document.getElementById("detailType").textContent =
+  document.getElementById("detailType").textContent=
     project.type;
 
   modal.classList.add("show");
-
-  modal.setAttribute("aria-hidden", "false");
-
-  document.body.style.overflow = "hidden";
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
 
   document.getElementById("closeModal").focus();
-
 }
 
-
 // ===================================
-// 5. MENUTUP DETAIL PROYEK
+// 5. TUTUP DETAIL PROYEK
 // ===================================
 
 function closeProject() {
-
   modal.classList.remove("show");
-
-  modal.setAttribute("aria-hidden", "true");
-
-  document.body.style.overflow = "";
-
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
 }
 
 document.getElementById("closeModal")
-  .addEventListener("click", closeProject);
+  .addEventListener("click",closeProject);
 
 document.getElementById("backButton")
-  .addEventListener("click", closeProject);
+  .addEventListener("click",closeProject);
 
-modal.addEventListener("click", event => {
-
-  if (event.target === modal) {
-    closeProject();
-  }
-
+modal.addEventListener("click",event=>{
+  if(event.target===modal) closeProject();
 });
 
-document.addEventListener("keydown", event => {
-
-  if (
-    event.key === "Escape" &&
-    modal.classList.contains("show")
-  ) {
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape" && modal.classList.contains("show")) {
     closeProject();
   }
-
 });
 
 document.getElementById("discussButton")
-  .addEventListener("click", closeProject);
-
+  .addEventListener("click",closeProject);
 
 // ===================================
-// 6. KONTAK WHATSAPP DAN EMAIL
+// 6. WHATSAPP DAN GMAIL
 // ===================================
 
-const whatsappNumber = "6281253664234";
+const whatsappNumber="6281253664234";
+const contactEmail="ajengrisa2013@gmail.com";
 
-const contactEmail = "ajengrisa2013@gmail.com";
-
-const contactMessage =
+const contactMessage=
   "Halo ARACREATIVE, saya ingin mendiskusikan proyek kreatif.";
 
-document.getElementById("waLink").href =
-  "https://wa.me/" + whatsappNumber +
-  "?text=" + encodeURIComponent(contactMessage);
+const waLink=document.getElementById("waLink");
 
-document.getElementById("emailLink").href =
-  "mailto:" + contactEmail +
-  "?subject=" + encodeURIComponent("Diskusi Proyek ARACREATIVE") +
-  "&body=" + encodeURIComponent(contactMessage);
+waLink.href=
+  "https://wa.me/"+whatsappNumber+
+  "?text="+encodeURIComponent(contactMessage);
 
+// Gmail langsung melalui browser
+
+const emailSubject="Diskusi Proyek ARACREATIVE";
+
+const emailBody=
+  "Halo ARACREATIVE,\n\n"+
+  "Saya ingin mendiskusikan proyek kreatif.\n\n"+
+  "Berikut detail kebutuhan proyek saya:\n\n"+
+  "Terima kasih.";
+
+const gmailURL=
+  "https://mail.google.com/mail/?view=cm&fs=1"+
+  "&to="+encodeURIComponent(contactEmail)+
+  "&su="+encodeURIComponent(emailSubject)+
+  "&body="+encodeURIComponent(emailBody);
+
+const emailButton=document.getElementById("emailLink");
+
+emailButton.href=gmailURL;
+emailButton.target="_blank";
+emailButton.rel="noopener noreferrer";
 
 // ===================================
-// 7. TAMPILKAN PORTFOLIO
+// 7. JALANKAN PORTFOLIO
 // ===================================
 
 renderProjects();
